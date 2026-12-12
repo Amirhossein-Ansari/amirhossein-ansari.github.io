@@ -1,16 +1,41 @@
-# React + Vite
+# Amir Hossein Ansari — Academic Homepage
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Source of **https://amirhossein-ansari.github.io/** — built with React, Vite and Tailwind CSS, and deployed automatically to GitHub Pages.
 
-Currently, two official plugins are available:
+## Updating the content
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+All text on the site lives in **`src/data/content.js`** — profile, biography, news, publications, education, experience, projects, teaching, service, honors and skills. Edit that file, then commit and push to `main`; the GitHub Actions workflow rebuilds and redeploys the site in about a minute.
 
-## React Compiler
+- **New paper:** add an entry at the top of `publications` (`type` is `"journal"` or `"conference"`; `tag` is the short badge such as `"TPDS"`).
+- **News:** add an item at the top of `news`; `highlight: true` adds a small gold marker.
+- **CV:** replace `public/Academic_CV_AmirHossein_Ansari.pdf` (keep the same file name).
+- **Photo:** replace `public/portrait.jpg` and `public/portrait.webp` (square images, about 640 × 640 px).
+- **Last updated:** change `lastUpdated` in `profile`, and `lastmod` in `public/sitemap.xml`.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Local development
 
-## Expanding the ESLint configuration
+```bash
+npm install
+npm run dev       # http://localhost:5173
+npm run build     # production build in dist/
+npm run preview   # preview the production build
+npm run lint
+```
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+## Deployment
+
+`.github/workflows/deploy.yml` builds the site and publishes `dist/` on every push to `main`. In the repository, **Settings → Pages → Build and deployment → Source** must be set to **GitHub Actions**.
+
+## Project structure
+
+```
+index.html                  page shell, SEO / social meta tags, structured data
+public/                     CV, portrait, favicon, social preview image, robots.txt, sitemap.xml
+src/data/content.js         ← all site content
+src/App.jsx                 page layout and sections
+src/components/             section, publication list and icon components
+src/hooks.js                theme, scroll-spy and reveal helpers
+src/index.css               colour tokens (light / dark), typography, base styles
+```
+
+Fonts (Source Serif 4 and Inter) are bundled with the site, so no external font service is needed.

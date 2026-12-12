@@ -1,1 +1,144 @@
 @import "tailwindcss";
+
+/* Dark mode follows the `.dark` class on <html> (set by the theme toggle). */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ---------- Colour tokens (light / dark) ---------- */
+:root {
+  --paper: #fbfaf7;
+  --paper-2: #f3f1ea;
+  --card: #ffffff;
+  --ink: #161b26;
+  --ink-2: #3a4252;
+  --muted: #667085;
+  --line: #e4e0d6;
+  --accent: #17365f;       /* deep academic navy */
+  --accent-soft: #e8edf5;
+  --link: #1d4f91;
+  --gold: #a4823a;         /* thin gold rules */
+  --badge-journal: #17365f;
+  --badge-conf: #7a2531;   /* oxblood for conferences */
+  color-scheme: light;
+}
+
+.dark {
+  --paper: #0f1218;
+  --paper-2: #151a22;
+  --card: #141922;
+  --ink: #eef0f4;
+  --ink-2: #c9cfda;
+  --muted: #9099a8;
+  --line: #262d39;
+  --accent: #9dbbe8;
+  --accent-soft: #1a2433;
+  --link: #9cc0ff;
+  --gold: #d2b46c;
+  --badge-journal: #6f96d1;
+  --badge-conf: #d07b86;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-paper-2: var(--paper-2);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-link: var(--link);
+  --color-gold: var(--gold);
+  --color-journal: var(--badge-journal);
+  --color-conf: var(--badge-conf);
+
+  --font-serif: "Source Serif 4 Variable", "Source Serif 4", Georgia, "Times New Roman", serif;
+  --font-sans: "Inter Variable", "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+/* ---------- Base ---------- */
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+::selection {
+  background: color-mix(in srgb, var(--accent) 22%, transparent);
+}
+
+:focus-visible {
+  outline: 2px solid var(--link);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+
+/* Elegant inline links used in body text */
+.prose-link {
+  color: var(--link);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--link) 35%, transparent);
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+  transition: text-decoration-color 0.2s ease;
+}
+.prose-link:hover {
+  text-decoration-color: var(--link);
+}
+
+/* Subtle scroll-in reveal (disabled for users who prefer reduced motion) */
+.reveal {
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity 0.6s ease, transform 0.6s ease;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: none;
+  }
+  * {
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+
+/* Print: a clean, ink-only version of the page */
+@media print {
+  header,
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #fff;
+    color: #000;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  a {
+    color: #000;
+    text-decoration: none;
+  }
+}
