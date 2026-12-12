@@ -1,32 +1,32 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
 
-/* Light / dark theme, remembered in localStorage, defaulting to the OS setting. */
+/* ---------- Theme (light / dark) ----------
+   The `.dark` class on <html> is the source of truth; it is set before first
+   paint by the inline script in index.html. The pre-rendered HTML assumes
+   "light"; React switches to the real value right after hydration. */
+function subscribeTheme(callback) {
+  const observer = new MutationObserver(callback);
+  observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+  return () => observer.disconnect();
+}
+const getTheme = () => (document.documentElement.classList.contains("dark") ? "dark" : "light");
+const getServerTheme = () => "light";
+
 export function useTheme() {
-  const [theme, setTheme] = useState(() =>
-    typeof document !== "undefined" && document.documentElement.classList.contains("dark") ? "dark" : "light"
-  );
-
-  useEffect(() => {
-    const root = document.documentElement;
-    root.classList.toggle("dark", theme === "dark");
-  }, [theme]);
-
+  const theme = useSyncExternalStore(subscribeTheme, getTheme, getServerTheme);
   const toggle = useCallback(() => {
-    setTheme((t) => {
-      const next = t === "dark" ? "light" : "dark";
-      try {
-        localStorage.setItem("theme", next);
-      } catch {
-        /* storage unavailable: theme still changes for this visit */
-      }
-      return next;
-    });
+    const next = getTheme() === "dark" ? "light" : "dark";
+    document.documentElement.classList.toggle("dark", next === "dark");
+    try {
+      localStorage.setItem("theme", next);
+    } catch {
+      /* storage unavailable: the theme still changes for this visit */
+    }
   }, []);
-
   return [theme, toggle];
 }
 
-/* Returns the id of the section currently in view (for highlighting the nav). */
+/* ---------- Scroll spy: id of the section currently in view ---------- */
 export function useScrollSpy(ids) {
   const [active, setActive] = useState("");
 
@@ -38,10 +38,9 @@ export function useScrollSpy(ids) {
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((e) => visible.set(e.target.id, e.isIntersecting));
-        const first = ids.find((id) => visible.get(id));
-        setActive(first || "");
+        setActive(ids.find((id) => visible.get(id)) || "");
       },
-      { rootMargin: "-30% 0px -60% 0px" }
+      { rootMargin: "-25% 0px -65% 0px" }
     );
     els.forEach((el) => observer.observe(el));
     return () => observer.disconnect();
@@ -50,50 +49,26 @@ export function useScrollSpy(ids) {
   return active;
 }
 
-/* Adds `.is-visible` to every `.reveal` element as it scrolls into view. */
-export function useReveal() {
-  useEffect(() => {
-    const els = document.querySelectorAll(".reveal");
-    if (!("IntersectionObserver" in window)) {
-      els.forEach((el) => el.classList.add("is-visible"));
-      return undefined;
-    }
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((e) => {
-          if (e.isIntersecting) {
-            e.target.classList.add("is-visible");
-            observer.unobserve(e.target);
-          }
-        });
-      },
-      { rootMargin: "0px 0px -8% 0px", threshold: 0.05 }
-    );
-    els.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-}
-
-/* Copies text to the clipboard, with a fallback for older browsers. */
+/* ---------- Clipboard with a fallback for older browsers ---------- */
 export async function copyText(text) {
   try {
+    if (!navigator.clipboard) throw new Error("no clipboard API");
     await navigator.clipboard.writeText(text);
     return true;
   } catch {
-    const ta = document.createElement("textarea");
-    ta.value = text;
-    ta.setAttribute("readonly", "");
-    ta.style.position = "fixed";
-    ta.style.opacity = "0";
-    document.body.appendChild(ta);
-    ta.select();
-    let ok;
     try {
-      ok = document.execCommand("copy");
+      const ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      const ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
     } catch {
-      ok = false;
+      return false;
     }
-    document.body.removeChild(ta);
-    return ok;
   }
 }

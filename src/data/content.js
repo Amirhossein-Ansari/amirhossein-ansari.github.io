@@ -1,16 +1,27 @@
 /* ==========================================================================
-   SITE CONTENT
+   SITE CONTENT — the single source of truth
    --------------------------------------------------------------------------
-   Everything that appears on the website lives in this one file.
-   To update the site, edit the text below, save, then commit and push —
-   GitHub Actions rebuilds and redeploys automatically.
+   Everything on the website (including the page title, meta tags and the
+   structured data for search engines) is generated from this file.
+   Edit it, commit and push; GitHub Actions rebuilds and redeploys the site.
    ========================================================================== */
+
+export const site = {
+  url: "https://amirhossein-ansari.github.io/",
+  title: "Amir Hossein Ansari — Embedded and Cyber-Physical Systems Research",
+  description:
+    "Academic homepage of Amir Hossein Ansari (Sharif University of Technology): dependable, predictable, and resource-efficient real-time embedded and cyber-physical systems.",
+  lastUpdated: "December 2026",
+  lastUpdatedISO: "2026-12-12",
+};
 
 export const profile = {
   name: "Amir Hossein Ansari",
-  shortName: "A. H. Ansari", // used to highlight your name in author lists
+  givenName: "Amir Hossein",
+  familyName: "Ansari",
+  shortName: "A. H. Ansari", // highlighted in author lists
+  role: "Graduate Research Assistant", // keep identical to the CV
   degree: "M.Sc. in Computer Engineering",
-  role: "Graduate Research Assistant",
   institution: "Sharif University of Technology",
   institutionUrl: "https://en.sharif.ir/",
   department: "Department of Computer Engineering",
@@ -24,80 +35,138 @@ export const profile = {
     linkedin: "https://www.linkedin.com/in/amir-hossein-ansari/",
     github: "https://github.com/Amirhossein-Ansari",
   },
-  lastUpdated: "December 2026",
 };
 
-/* Short biography shown at the top of the page (one string per paragraph). */
+/* Biography (one string per paragraph). Phrases listed in `bioLinks` become links. */
 export const bio = [
-  "I received my M.Sc. in Computer Engineering from Sharif University of Technology, where I was advised by Dr. Alireza Ejlali. I am currently a graduate research assistant at the Embedded Systems Research Laboratory (ESRLab) and the Cyber-Physical Systems Laboratory (CPSLab) at Sharif.",
-  "My research focuses on the design, optimization, and reliability of energy-efficient embedded and cyber-physical systems. I work on power-aware and fault-tolerant computing, real-time scheduling and task mapping, and learning-assisted optimization (graph neural networks, reinforcement learning) for multicore and heterogeneous platforms.",
+  "I received my M.Sc. in Computer Engineering from Sharif University of Technology (SUT) and my B.Sc. in Electrical Engineering from Shahed University. I am a research member of the Embedded Systems Research Laboratory (ESRLab) and the Cyber-Physical Systems Laboratory (CPSLab) at SUT, working with Dr. Alireza Ejlali and Dr. Mohsen Ansari.",
+  "My research focuses on the design and optimization of dependable, predictable, and resource-efficient real-time embedded and cyber-physical systems, with particular emphasis on real-time scheduling, fault-tolerant computing, power and thermal management, and adaptive resource allocation in heterogeneous multicore and edge computing systems.",
 ];
 
-export const researchInterests = [
-  "Embedded Machine Learning",
-  "Fault-Tolerant System Design",
-  "Low-Power System Design",
-  "Cyber-Physical Systems",
-  "Real-Time Systems",
-  "Internet of Things",
+export const bioLinks = {
+  "Embedded Systems Research Laboratory (ESRLab)": "http://esrlab.ce.sharif.ir/",
+  "Cyber-Physical Systems Laboratory (CPSLab)": "http://cpslab.ce.sharif.edu/",
+  "Dr. Alireza Ejlali": "https://sharif.edu/~ejlali/",
+  "Dr. Mohsen Ansari": "https://sharif.edu/~ansari/",
+};
+
+export const researchThemes = [
+  {
+    title: "Real-Time and Predictable Computing",
+    text: "Timing guarantees, schedulability, and task mapping and scheduling on multicore platforms.",
+  },
+  {
+    title: "Dependable Embedded Systems",
+    text: "Fault tolerance, reliability, and mixed-criticality computing.",
+  },
+  {
+    title: "Resource-Aware Computing",
+    text: "Energy-, power-, thermal-, and aging-aware resource management.",
+  },
+  {
+    title: "Intelligent Cyber-Physical and Edge Systems",
+    text: "Adaptive scheduling, task offloading, and learning-assisted optimization.",
+  },
 ];
 
-/* News: newest first. `highlight: true` adds a small accent marker. */
+/* News, newest first. The first `NEWS_VISIBLE` items are shown; the rest sit
+   behind "Show older news". `pub` + `label`: the label text links to that publication. */
+export const NEWS_VISIBLE = 3;
 export const news = [
-  { date: "Apr 2026", text: "Our paper GLEAM appeared in the proceedings of DATE 2026.", highlight: true },
-  { date: "Mar 2026", text: "Our paper HAMLET was accepted in the IEEE Internet of Things Journal.", highlight: true },
-  { date: "Feb 2026", text: "Our paper Pilot was accepted in IEEE Transactions on Parallel and Distributed Systems (TPDS).", highlight: true },
-  { date: "Jan 2025", text: "Our paper on a two-state energy-efficient reliability-aware strategy was accepted in IEEE Embedded Systems Letters." },
-  { date: "Dec 2024", text: "Graduated with an M.Sc. in Computer Engineering from Sharif University of Technology." },
-  { date: "May 2024", text: "Our paper TAFT was accepted in IEEE Embedded Systems Letters." },
+  { date: "Apr 2026", text: "GLEAM appeared in the proceedings of DATE 2026.", pub: "gleam", label: "GLEAM" },
+  { date: "Mar 2026", text: "HAMLET was accepted in the IEEE Internet of Things Journal.", pub: "hamlet", label: "HAMLET" },
+  { date: "Feb 2026", text: "Pilot was accepted in IEEE Transactions on Parallel and Distributed Systems.", pub: "pilot", label: "Pilot" },
+  { date: "Jan 2025", text: "Our two-state energy-efficient reliability-aware strategy was accepted in IEEE Embedded Systems Letters.", pub: "two-state", label: "two-state energy-efficient reliability-aware strategy" },
+  { date: "Dec 2024", text: "Received the M.Sc. in Computer Engineering from Sharif University of Technology." },
+  { date: "May 2024", text: "TAFT was accepted in IEEE Embedded Systems Letters.", pub: "taft", label: "TAFT" },
 ];
 
-/* Publications: newest first.
-   type: "journal" | "conference"   ·   tag: short venue label shown as a badge */
+/* Publications, newest first. Bibliographic data verified against the
+   publishers' Crossref records (DOI, volume, issue, pages, author order).
+   `authorsFull` is used for BibTeX. */
 export const publications = [
   {
+    id: "pilot",
     title: "Pilot: Power-Aware Hybrid Fault Tolerance in Multi-core Embedded Systems",
-    authors: "A. H. Ansari, M. Esnaashari, M. Ansari, S. Safari, A. Ejlali, and J. Henkel",
-    venue: "IEEE Transactions on Parallel and Distributed Systems (TPDS)",
-    year: 2026,
-    type: "journal",
+    authors: "A. H. Ansari, M. Esnaashari, S. Safari, M. Ansari, A. Ejlali, and J. Henkel",
+    authorsFull: ["Amir Hossein Ansari", "Moein Esnaashari", "Sepideh Safari", "Mohsen Ansari", "Alireza Ejlali", "J{\\\"o}rg Henkel"],
+    venue: "IEEE Transactions on Parallel and Distributed Systems",
+    venueShort: "IEEE TPDS",
     tag: "TPDS",
+    type: "journal",
+    year: 2026,
+    month: "Mar",
+    volume: "37",
+    number: "3",
+    pages: "726–743",
+    doi: "10.1109/TPDS.2026.3655842",
     url: "https://ieeexplore.ieee.org/abstract/document/11359070",
   },
   {
-    title: "HAMLET: Heterogeneous Adaptive Mapping and Low-Energy Task Scheduling for Multi-core Embedded Systems",
+    id: "hamlet",
+    title: "HAMLET: Heterogeneous Adaptive Mapping and Low-Energy Task Scheduling for Heterogeneous Multicore IoT Devices",
     authors: "A. H. Ansari, M. Ansari, A. Ejlali, and J. Henkel",
-    venue: "IEEE Internet of Things Journal (IoT-J)",
-    year: 2026,
-    type: "journal",
+    authorsFull: ["Amir Hossein Ansari", "Mohsen Ansari", "Alireza Ejlali", "J{\\\"o}rg Henkel"],
+    venue: "IEEE Internet of Things Journal",
+    venueShort: "IEEE IoT-J",
     tag: "IoT-J",
+    type: "journal",
+    year: 2026,
+    month: "Jul",
+    volume: "13",
+    number: "13",
+    pages: "28490–28504",
+    doi: "10.1109/JIOT.2026.3685219",
     url: "https://ieeexplore.ieee.org/document/11488220",
   },
   {
+    id: "gleam",
     title: "GLEAM: A Graph-Learning Enhanced Adaptive Metaheuristic for Power-Aware Scheduling on Heterogeneous Cyber-Physical Systems",
     authors: "A. H. Ansari, M. Ansari, S. Safari, A. Ejlali, and J. Henkel",
+    authorsFull: ["Amir Hossein Ansari", "Mohsen Ansari", "Sepideh Safari", "Alireza Ejlali", "J{\\\"o}rg Henkel"],
     venue: "Design, Automation & Test in Europe Conference (DATE)",
-    year: 2026,
-    type: "conference",
+    venueShort: "DATE",
     tag: "DATE",
-    url: "https://past.date-conference.com/proceedings-archive/2026/DATA/1150.pdf",
+    type: "conference",
+    year: 2026,
+    month: "Apr",
+    pages: "1–7",
+    doi: "10.23919/DATE69613.2026.11539598",
+    url: "https://doi.org/10.23919/DATE69613.2026.11539598",
+    pdf: "https://past.date-conference.com/proceedings-archive/2026/DATA/1150.pdf",
   },
   {
-    title: "A Two-State Energy-Efficient Reliability-Aware Strategy in Fault-Tolerant Embedded Systems",
+    id: "two-state",
+    title: "A Two-State Energy-Efficient Reliability-Aware Strategy in Embedded Systems",
     authors: "A. M. Rasouli, A. H. Ansari, M. Esnaashari, S. Safari, and M. Ansari",
-    venue: "IEEE Embedded Systems Letters (ESL)",
-    year: 2025,
-    type: "journal",
+    authorsFull: ["Amir Mahdi Rasouli", "Amir Hossein Ansari", "Moein Esnaashari", "Sepideh Safari", "Mohsen Ansari"],
+    venue: "IEEE Embedded Systems Letters",
+    venueShort: "IEEE ESL",
     tag: "ESL",
+    type: "journal",
+    year: 2026,
+    month: "Aug",
+    volume: "18",
+    number: "4",
+    pages: "324–327",
+    doi: "10.1109/LES.2025.3642205",
     url: "https://ieeexplore.ieee.org/abstract/document/11289486",
   },
   {
-    title: "TAFT: Thermal-Aware Hybrid Fault Tolerant Technique for Multicore Embedded Systems",
+    id: "taft",
+    title: "TAFT: Thermal-Aware Hybrid Fault-Tolerant Technique for Multicore Embedded Systems",
     authors: "A. H. Ansari, M. Ansari, and A. Ejlali",
-    venue: "IEEE Embedded Systems Letters (ESL)",
-    year: 2024,
-    type: "journal",
+    authorsFull: ["Amir Hossein Ansari", "Mohsen Ansari", "Alireza Ejlali"],
+    venue: "IEEE Embedded Systems Letters",
+    venueShort: "IEEE ESL",
     tag: "ESL",
+    type: "journal",
+    year: 2024,
+    month: "Dec",
+    volume: "16",
+    number: "4",
+    pages: "477–480",
+    doi: "10.1109/LES.2024.3396058",
     url: "https://ieeexplore.ieee.org/abstract/document/10516678",
   },
 ];
@@ -107,129 +176,64 @@ export const education = [
     degree: "M.Sc. in Computer Engineering",
     school: "Sharif University of Technology",
     schoolUrl: "https://en.sharif.ir/",
-    location: "Tehran, Iran",
     period: "Sep 2022 – Dec 2024",
     gpa: "18.80 / 20.00",
-    thesis:
-      "A hybrid fault-tolerance technique for improving the reliability of multicore embedded systems while reducing peak power consumption and satisfying timing constraints.",
     supervisor: "Dr. Alireza Ejlali",
     supervisorUrl: "https://sharif.edu/~ejlali/",
-    courses:
-      "Low Power System Design (20), Seminar (19.9), Cyber-Physical Systems (19.6), Advanced VLSI Design (19.5), System-on-Chip Design (19.2), Fault-Tolerant System Design (19)",
+    thesisLabel: "Thesis research",
+    thesis: "Hybrid fault tolerance and peak-power-aware scheduling in multicore embedded systems under timing constraints.",
   },
   {
     degree: "B.Sc. in Electrical Engineering",
     school: "Shahed University",
     schoolUrl: "https://en.shahed.ac.ir/",
-    location: "Tehran, Iran",
     period: "Sep 2018 – Sep 2022",
     gpa: "17.51 / 20.00",
-    thesis: "Implementation of an ARM Cortex-M1 processor on FPGA with embedded-system applications.",
     supervisor: "Dr. Mohsen Jalali",
-    courses:
-      "Communication Systems (20), Electrical Engineering Co-Op (20), Electrical Engineering Project (19.75), Engineering Probability and Statistics (19.6), Digital Communication (19), Microprocessor (19)",
+    thesisLabel: "Thesis",
+    thesis: "Implementation of ARM Cortex-M1 Processor on FPGA with Embedded System Applications.",
   },
 ];
 
 export const experience = [
   {
-    role: "Graduate Research Assistant",
     lab: "Cyber-Physical Systems Laboratory (CPSLab)",
     labUrl: "http://cpslab.ce.sharif.edu/",
     org: "Sharif University of Technology",
+    role: "Graduate Research Assistant",
     period: "2024 – Present",
+    supervisor: "Dr. Mohsen Ansari",
+    supervisorUrl: "https://sharif.edu/~ansari/",
     bullets: [
-      "Developing dependable, real-time task offloading and scheduling policies for vehicular fog/edge computing and distributed environments.",
-      "Analyzing directed acyclic graph (DAG) workloads for task mapping on heterogeneous systems.",
-      "Applying deep reinforcement learning to optimize edge-computing frameworks.",
+      "Investigating real-time scheduling, task mapping, and offloading in heterogeneous cyber-physical and edge computing systems.",
+      "Developing learning-assisted resource management for DAG workloads, mixed-criticality applications, and distributed computing environments.",
     ],
   },
   {
-    role: "Graduate Research Assistant",
     lab: "Embedded Systems Research Laboratory (ESRLab)",
     labUrl: "http://esrlab.ce.sharif.ir/",
     org: "Sharif University of Technology",
+    role: "Graduate Research Assistant",
     period: "2022 – Present",
+    supervisor: "Dr. Alireza Ejlali",
+    supervisorUrl: "https://sharif.edu/~ejlali/",
     bullets: [
-      "Running full-system architectural simulations with gem5, McPAT, and HotSpot to evaluate power, thermal, and system-level overheads.",
-      "Developing adaptive scheduling, task-mapping, and hybrid fault-tolerant frameworks for energy-efficient and reliable multicore systems.",
-      "Applying LSTM networks and reinforcement learning to thermal management and run-time optimization.",
+      "Developed power-aware and fault-tolerant scheduling and mapping techniques for reliable multicore embedded systems under timing and resource constraints.",
+      "Investigated architectural, power, and thermal behavior with gem5, McPAT, and HotSpot, incorporating learning-assisted approaches for adaptive thermal management.",
     ],
   },
   {
-    role: "Undergraduate Research Assistant",
     lab: "Digital Systems Laboratory",
     org: "Shahed University",
+    role: "Undergraduate Research Assistant",
     period: "2021 – 2022",
     bullets: [
-      "Implemented and evaluated an ARM Cortex-M1 processor on FPGA.",
-      "Optimized the pipeline and low-latency interrupt handling using Xilinx Vivado and Verilog/VHDL.",
-      "Designed and simulated RF amplifier circuits in PSpice.",
+      "Implemented and evaluated an FPGA-based ARM Cortex-M1 processor using Verilog/VHDL and Xilinx Vivado, with emphasis on pipeline design and interrupt handling.",
     ],
   },
 ];
 
-/* Research and course projects: newest first. */
-export const projects = [
-  {
-    title: "Aging- and Thermal-Aware Scheduling for Real-Time DAG Tasks in Heterogeneous CPSs",
-    period: "Apr 2026 – Present",
-    description:
-      "An ML-based scheduling and mapping framework for cyber-physical systems that jointly optimizes thermal behavior, reliability, and hardware aging.",
-    tools: ["Python", "PyTorch", "PyTorch Geometric", "gem5", "McPAT", "HotSpot"],
-  },
-  {
-    title: "Safe Mixed-Criticality Intelligent Learning for Energy- and Reliability-Aware Scheduling",
-    period: "Jan 2025 – Present",
-    description:
-      "A risk- and reliability-aware scheduling framework for mixed-criticality DAG tasks on heterogeneous multicore embedded systems.",
-    tools: ["Python", "PyTorch", "Graph Neural Networks", "Reinforcement Learning"],
-  },
-  {
-    title: "Dynamic Task Scheduling in Heterogeneous Systems Using GNN and NSGA-III",
-    period: "Jul – Aug 2025",
-    description:
-      "A dynamic scheduling framework that optimizes energy efficiency, execution time, and task migration.",
-    tools: ["Python", "TensorFlow", "PyTorch"],
-  },
-  {
-    title: "Peak-Power-Aware Hybrid Fault-Tolerant Techniques for Multicore Embedded Systems",
-    period: "Sep 2022 – Dec 2024",
-    description:
-      "M.Sc. research that produced TAFT, Pilot, and HAMLET: methods that reduce energy and peak power consumption while improving schedulability and reliability.",
-    tools: ["gem5", "McPAT", "HotSpot", "MiBench", "PARSEC", "Python"],
-  },
-  {
-    title: "ASIC Implementation of an Array-Based Complex Matrix Multiplier",
-    period: "Spring 2023",
-    description:
-      "A low-power array multiplier with configurable precision and optimized power-delay product in a 45 nm process.",
-    tools: ["VHDL", "Synopsys Design Compiler", "ModelSim", "SoC Encounter", "HSPICE"],
-  },
-  {
-    title: "ISCAS Combinational Circuit Simulator with Automated Test Vector Generation",
-    period: "Spring 2023",
-    description:
-      "A simulator for ISCAS benchmark circuits with automatic test-pattern generation (PODEM) and fault-injection analysis.",
-    tools: ["Python", "Verilog", "PODEM", "Fault Simulation"],
-  },
-  {
-    title: "FPGA-Based Implementation of the ARM Cortex-M1 Processor",
-    period: "Spring – Summer 2022",
-    description:
-      "B.Sc. project: an ARM Cortex-M1 processor on FPGA with an optimized pipeline and low-latency interrupt handling.",
-    tools: ["Xilinx Vivado", "Verilog/VHDL", "Xilinx SDK", "ARM Keil"],
-  },
-  {
-    title: "Analysis and Implementation of RF Amplifier Circuits",
-    period: "Fall 2021",
-    description:
-      "Design and simulation of an RF amplifier, optimizing gain, bandwidth, and harmonic distortion.",
-    tools: ["PSpice", "MATLAB"],
-  },
-];
-
-/* Teaching at Sharif University of Technology. */
+/* Teaching — all at the Department of Computer Engineering, Sharif University of Technology. */
 export const teaching = [
   {
     group: "Teaching Assistant — Graduate Courses",
@@ -243,8 +247,8 @@ export const teaching = [
   {
     group: "Teaching Assistant — Undergraduate Courses",
     items: [
-      { course: "Embedded Systems", instructor: "Dr. Mohsen Ansari", terms: "2022 – 2026" },
-      { course: "Real-Time Systems", instructor: "Dr. Sepideh Safari", terms: "2023 – 2026" },
+      { course: "Embedded Systems", instructor: "Dr. Mohsen Ansari", terms: "2022–2026" },
+      { course: "Real-Time Systems", instructor: "Dr. Sepideh Safari", terms: "2023–2026" },
       { course: "Digital Systems Design", instructor: "Dr. Alireza Ejlali", terms: "Spring 2023, Spring 2024" },
       { course: "Digital Systems Design", instructor: "Dr. Amin Foshati", terms: "Spring 2024" },
     ],
@@ -253,7 +257,7 @@ export const teaching = [
     group: "Lab Instructor",
     items: [
       { course: "Digital Systems Design Lab", instructor: "Dr. Alireza Ejlali", terms: "Spring 2024, Summer 2024" },
-      { course: "Logic Circuits Lab", instructor: "Dr. Mohsen Ansari", terms: "Spring, Summer & Fall 2023 – 2024" },
+      { course: "Logic Circuits Lab", instructor: "Dr. Mohsen Ansari", terms: "Spring, Summer, Fall 2023–2024" },
       { course: "Logic Circuits Lab", instructor: "Dr. Shaahin Hessabi", terms: "Summer 2024" },
     ],
   },
@@ -261,27 +265,27 @@ export const teaching = [
 
 export const service = [
   {
-    group: "Reviewer — Journals",
+    group: "Journal Reviewer",
     items: [
-      "IEEE Internet of Things Journal (IoT-J)",
-      "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems (TCAD)",
+      "IEEE Internet of Things Journal",
+      "IEEE Transactions on Computer-Aided Design of Integrated Circuits and Systems",
       "IEEE Open Journal of the Computer Society",
     ],
   },
   {
-    group: "Sub-Reviewer — Journals",
+    group: "Journal Sub-reviewer",
     items: [
-      "IEEE Transactions on Parallel and Distributed Systems (TPDS)",
-      "IEEE Transactions on Computers (TC)",
-      "IEEE Transactions on Sustainable Computing (TSUSC)",
-      "IEEE Embedded Systems Letters (ESL)",
-      "ACM Transactions on Design Automation of Electronic Systems (TODAES)",
-      "ACM Transactions on Embedded Computing Systems (TECS)",
-      "ACM Transactions on Sensor Networks (TOSN)",
+      "IEEE Transactions on Parallel and Distributed Systems",
+      "IEEE Transactions on Computers",
+      "IEEE Transactions on Sustainable Computing",
+      "IEEE Embedded Systems Letters",
+      "ACM Transactions on Design Automation of Electronic Systems",
+      "ACM Transactions on Embedded Computing Systems",
+      "ACM Transactions on Sensor Networks",
     ],
   },
   {
-    group: "Sub-Reviewer — Conferences",
+    group: "Conference Sub-reviewer",
     items: [
       "Euromicro Conference on Digital System Design (DSD 2024)",
       "Asia and South Pacific Design Automation Conference (ASP-DAC 2024, 2025)",
@@ -290,17 +294,19 @@ export const service = [
 ];
 
 export const honors = [
-  "Ranked 21st among approximately 15,000 participants in the Iranian National Entrance Exam for M.Sc. programs.",
-  "Ranked 3rd among all B.Sc. students of the Electrical Engineering Department, Shahed University.",
+  "Ranked 21st among approximately 15,000 candidates in the Iranian National M.Sc. Entrance Examination.",
+  "Ranked 3rd among Electrical Engineering undergraduate students at Shahed University.",
 ];
 
-export const skills = {
-  "Programming": ["C", "C++", "Python", "MATLAB", "LaTeX"],
-  "Machine Learning": ["PyTorch", "PyTorch Geometric", "TensorFlow"],
-  "HDLs": ["Verilog", "VHDL"],
-  "Simulation & EDA": ["gem5", "McPAT", "HotSpot", "ModelSim", "Xilinx ISE / Vivado", "Synopsys Design Compiler", "SoC Encounter"],
-  "Hardware": ["STM32", "AVR", "Arduino", "Raspberry Pi", "PCB Design", "Proteus", "PSpice", "Keil µVision"],
-  "Operating Systems": ["Linux", "Windows"],
-};
+export const skills = [
+  ["Programming", "C, C++, Python, MATLAB"],
+  ["Hardware Description", "Verilog, VHDL"],
+  ["Architecture & System Modeling", "gem5, McPAT, HotSpot"],
+  ["Machine Learning", "PyTorch, PyTorch Geometric, TensorFlow"],
+  ["FPGA & EDA", "Xilinx Vivado, Xilinx ISE, ModelSim, Synopsys Design Compiler, SoC Encounter"],
+  ["Embedded Platforms", "ARM Cortex-M1, STM32, AVR, Arduino, Raspberry Pi"],
+  ["Electronics Design", "PCB design, Proteus, PSpice, Keil µVision"],
+  ["Tools & Environments", "Linux, Windows, LaTeX"],
+];
 
 export const languages = "Persian (native), English";
