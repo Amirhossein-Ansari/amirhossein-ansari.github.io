@@ -41,21 +41,14 @@ export const bio = [
 ];
 
 export const researchThemes = [
-  {
-    icon: "embedded-ml",
-    title: "Embedded Machine Learning",
-    text: "Using LSTM models to predict processor temperatures in embedded systems.",
-  },
-  {
-    icon: "cps",
-    title: "Cyber-Physical Systems",
-    text: "Scheduling tasks to meet deadlines without exceeding power limits.",
-  },
-  {
-    icon: "iot",
-    title: "IoT Systems",
-    text: "Mapping tasks to processor cores to reduce energy consumption in IoT devices.",
-  },
+  { icon: "architecture", title: "Computer Architecture" },
+  { icon: "embedded-ml", title: "Embedded Machine Learning" },
+  { icon: "cps", title: "Cyber-Physical Systems" },
+  { icon: "real-time", title: "Real-Time Systems" },
+  { icon: "iot", title: "Internet of Things (IoT)" },
+  { icon: "edge", title: "Edge Computing" },
+  { icon: "fault-tolerance", title: "Fault-Tolerant Systems" },
+  { icon: "low-power", title: "Low-Power Design" },
 ];
 
 /* Publications, newest first. Bibliographic data verified against the

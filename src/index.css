@@ -188,21 +188,42 @@ h1 {color:var(--accent); margin:12px 0 0; font-size:clamp(36px,4.4vw,54px); line
 .academic-links svg {height:17px;width:17px}
 .academic-links .cv-link {padding:0 16px; border-radius:5px; background:var(--accent); color:var(--paper)}
 .academic-links a:hover {text-decoration:underline}
-.themes {border-top:1px solid var(--line);padding:32px 0 36px}
-.themes ul {display:grid; grid-template-columns:repeat(3,1fr)}
-.themes li {padding-inline:clamp(22px,3vw,40px); border-left:1px solid var(--line)}
-.themes li:first-child {padding-left:0; border:0}
-.themes li:last-child {padding-right:0}
-.themes svg {color:var(--accent); width:42px}
-.themes h3 {font-size:21px; line-height:1.25; margin:12px 0 7px}
-.themes p {font-size:15px; line-height:1.6; color:var(--ink-2); text-wrap:pretty}
+.themes {
+  border-top: 1px solid var(--line);
+  padding-block: clamp(24px, 3vw, 36px);
+}
+.themes ul {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  row-gap: 32px;
+}
+.themes li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding-inline: 5px;
+  text-align: center;
+}
+.themes svg {width: 44px; height: auto; color: var(--accent)}
+.themes h3 {
+  font-size: clamp(16px, 1.53vw, 18px);
+  line-height: 1.28;
+  text-wrap: balance;
+  overflow-wrap: anywhere;
+}
+@media (width < 840px) {
+  .themes ul {grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 23px}
+  .themes li {gap: 7px}
+  .themes svg {width: 38px}
+  .themes h3 {font-size: clamp(14px, 4vw, 17px)}
+}
 button {cursor:pointer}
 #publications li:target {outline:1px solid var(--gold);outline-offset:7px}
 #publications li + li {border-top:1px solid var(--line);padding-top:20px}
 @media (width < 960px) {
   .profile {grid-template-areas:"name photo" "intro intro"; grid-template-columns:1fr 146px; gap:24px}
   .intro {max-width:none}
-  .themes h3 {font-size:19px}
 }
 @media (width < 740px) {
   .profile {padding:28px 0;grid-template-columns:1fr clamp(84px,25vw,126px);gap:22px 10px}
@@ -212,12 +233,6 @@ button {cursor:pointer}
   .intro {font-size:15.5px}
   .academic-links {gap:4px 16px; margin-top:16px}
   .academic-links a {font-size:13.5px}
-  .themes {padding:24px 0}
-  .themes ul {grid-template-columns:1fr;gap:20px}
-  .themes li {padding:0;border:0;display:grid;grid-template-columns:38px 1fr;column-gap:14px}
-  .themes svg {width:36px;grid-row:span 2}
-  .themes h3 {margin:0 0 4px}
-  .themes p {font-size:14.5px}
 }
 @media print {
   .profile {grid-template-columns:1fr 125px;grid-template-areas:"name photo" "intro intro";padding:0 0 18px}

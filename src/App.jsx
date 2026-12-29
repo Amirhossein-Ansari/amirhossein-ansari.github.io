@@ -196,7 +196,6 @@ function ResearchThemes() {
           <li key={theme.icon}>
             <ResearchMark kind={theme.icon} />
             <h3 className="font-serif font-semibold">{theme.title}</h3>
-            <p>{theme.text}</p>
           </li>
         ))}
       </ul>
