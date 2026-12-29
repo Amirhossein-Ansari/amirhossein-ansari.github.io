@@ -5,8 +5,7 @@
 
 /* ---------- Colour tokens ----------
    All text colours meet WCAG AA (≥ 4.5:1) on their backgrounds.
-   Gold is decorative (thin rules); `--gold-text` is the darker,
-   accessible variant used for the small label above the name. */
+   Section icons and the researcher label use the higher-contrast gold. */
 :root {
   --paper: #fbfaf7;
   --paper-2: #f3f1ea;
@@ -18,7 +17,7 @@
   --accent: #17365f; /* deep academic navy: links and interactive elements */
   --accent-soft: #e8edf5;
   --link: #1d4f91;
-  --gold: #b08d45; /* decorative rules only */
+  --gold: #b08d45; /* publication highlight */
   --gold-text: #7d5f1e;
   --badge-journal: #17365f;
   --badge-conf: #7a2531;
@@ -161,9 +160,8 @@ dialog::backdrop {
   padding:clamp(38px, 4vw, 64px) 0;
 }
 .identity {grid-area:name}
-.role {display:flex; align-items:center; gap:12px; color:var(--gold-text); font-size:12px;
+.role {display:flex; align-items:center; gap:9px; color:var(--gold-text); font-size:12px;
   font-weight:650; letter-spacing:.14em; text-transform:uppercase}
-.role::before {content:""; width:32px; height:2px; background:var(--gold)}
 h1 {color:var(--accent); margin:12px 0 0; font-size:clamp(36px,4.4vw,54px); line-height:1.07}
 .portrait {
   grid-area: photo;
@@ -209,7 +207,7 @@ button {cursor:pointer}
 @media (width < 740px) {
   .profile {padding:28px 0;grid-template-columns:1fr clamp(84px,25vw,126px);gap:22px 10px}
   .role {font-size:10px;letter-spacing:.08em}
-  .role::before {display:none}
+  .role svg {width:16px; height:16px}
   h1 {font-size:clamp(30px,6vw,38px);text-wrap:balance;margin-top:7px}
   .intro {font-size:15.5px}
   .academic-links {gap:4px 16px; margin-top:16px}

@@ -19,7 +19,7 @@ export const profile = {
   givenName: "Amir Hossein",
   familyName: "Ansari",
   shortName: "A. H. Ansari", // highlighted in author lists
-  role: "Research Assistant",
+  role: "Researcher",
   institution: "Sharif University of Technology",
   institutionUrl: "https://en.sharif.ir/",
   department: "Department of Computer Engineering",

@@ -1,5 +1,8 @@
 import { useEffect, useRef, useState } from "react";
-import { ArrowUp, FileText, Mail, Menu, Moon, Sun, X } from "lucide-react";
+import {
+  ArrowUp, Award, BookOpenText, Cpu, FileText, FlaskConical, GraduationCap,
+  Handshake, Mail, Menu, Moon, Orbit, Presentation, Sun, X,
+} from "lucide-react";
 
 import {
   bio,
@@ -159,7 +162,10 @@ function Profile() {
   return (
     <section id="about" aria-labelledby="name" className="profile scroll-mt-20">
       <div className="identity">
-        <p className="role">{profile.role}</p>
+        <p className="role">
+          <Orbit aria-hidden="true" size={19} strokeWidth={1.7} />
+          {profile.role}
+        </p>
         <h1 id="name" className="font-serif font-semibold tracking-tight">{profile.name}</h1>
       </div>
       <picture className="portrait">
@@ -396,25 +402,25 @@ export default function App() {
       <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8">
         <Profile />
         <ResearchThemes />
-        <Section id="publications" title="Publications">
+        <Section id="publications" icon={BookOpenText} title="Publications">
           <Publications items={publications} me={profile.shortName} />
         </Section>
-        <Section id="education" title="Education">
+        <Section id="education" icon={GraduationCap} title="Education">
           <Education />
         </Section>
-        <Section id="experience" title="Research Experience">
+        <Section id="experience" icon={FlaskConical} title="Research Experience">
           <Experience />
         </Section>
-        <Section id="teaching" title="Teaching Experience">
+        <Section id="teaching" icon={Presentation} title="Teaching Experience">
           <Teaching />
         </Section>
-        <Section id="service" title="Academic Service">
+        <Section id="service" icon={Handshake} title="Academic Service">
           <Service />
         </Section>
-        <Section id="honors" title="Honors & Awards">
+        <Section id="honors" icon={Award} title="Honors & Awards">
           <Honors />
         </Section>
-        <Section id="skills" title="Technical Skills">
+        <Section id="skills" icon={Cpu} title="Technical Skills">
           <Skills />
         </Section>
       </main>
