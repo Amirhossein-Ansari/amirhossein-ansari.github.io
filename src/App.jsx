@@ -161,10 +161,6 @@ function Profile() {
       <div className="identity">
         <p className="role">{profile.role}</p>
         <h1 id="name" className="font-serif font-semibold tracking-tight">{profile.name}</h1>
-        <p className="mt-2 text-[16px] font-medium text-accent">
-          {education[0].degree} <span className="text-gold" aria-hidden="true"> · </span>
-          {profile.institution}
-        </p>
       </div>
       <picture className="portrait">
         <source srcSet={profile.photoWebp} type="image/webp" />

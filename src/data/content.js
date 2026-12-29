@@ -19,7 +19,7 @@ export const profile = {
   givenName: "Amir Hossein",
   familyName: "Ansari",
   shortName: "A. H. Ansari", // highlighted in author lists
-  role: "Graduate Research Assistant", // keep identical to the CV
+  role: "Research Assistant",
   institution: "Sharif University of Technology",
   institutionUrl: "https://en.sharif.ir/",
   department: "Department of Computer Engineering",
@@ -36,8 +36,8 @@ export const profile = {
 };
 
 export const bio = [
-  "I study how multicore embedded systems can meet deadlines and recover from faults while staying within power and temperature limits.",
-  "At Sharif, I work with the Embedded Systems Research Laboratory (ESRLab) and the Cyber-Physical Systems Laboratory (CPSLab). I also study when vehicles should offload tasks to nearby edge servers.",
+  "I received my M.Sc. in Computer Engineering from Sharif University of Technology in 2025. I work with Sharif’s Embedded Systems Research Laboratory (ESRLab) and Cyber-Physical Systems Laboratory (CPSLab).",
+  "My research interests include real-time cyber-physical systems, fault tolerance, low-power design, embedded machine learning, and edge computing for IoT devices.",
 ];
 
 export const researchThemes = [
@@ -151,7 +151,7 @@ export const education = [
   {
     degree: "M.Sc. in Computer Engineering",
     school: "Sharif University of Technology",
-    period: "Sep 2022 – Dec 2024",
+    period: "2025",
     gpa: "18.80 / 20.00",
     supervisor: "Dr. Alireza Ejlali",
     thesisLabel: "Thesis research",
@@ -161,7 +161,7 @@ export const education = [
     degree: "B.Sc. in Electrical Engineering",
     school: "Shahed University",
     schoolUrl: "https://en.shahed.ac.ir/",
-    period: "Sep 2018 – Sep 2022",
+    period: "2022",
     gpa: "17.51 / 20.00",
     supervisor: "Dr. Mohsen Jalali",
     thesisLabel: "Thesis research",
