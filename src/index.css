@@ -146,10 +146,76 @@ dialog::backdrop {
     background: #fff;
     color: #000;
   }
-  section {
-    break-inside: avoid-page;
-  }
   .prose-link {
     text-decoration: none;
   }
+}
+
+/* The portrait and the text share the first row on compact screens. */
+.profile {
+  display:grid;
+  grid-template-areas:"name photo" "intro photo";
+  grid-template-columns:minmax(0, 1fr) clamp(220px, 22vw, 268px);
+  align-items:center;
+  gap:20px clamp(36px,6vw,104px);
+  padding:clamp(38px, 4vw, 64px) 0;
+}
+.identity {grid-area:name}
+.role {display:flex; align-items:center; gap:12px; color:var(--gold-text); font-size:12px;
+  font-weight:650; letter-spacing:.14em; text-transform:uppercase}
+.role::before {content:""; width:32px; height:2px; background:var(--gold)}
+h1 {color:var(--accent); margin:12px 0 0; font-size:clamp(36px,4.4vw,54px); line-height:1.07}
+.portrait {grid-area:photo; position:relative; margin:0 10px 10px 0; isolation:isolate}
+.portrait img {width:100%; aspect-ratio:1; object-fit:cover; border-radius:4px; border:1px solid var(--line)}
+.portrait::before {content:"";position:absolute; inset:12px -10px -10px 12px; z-index:-1;
+  border:1px solid var(--gold); border-radius:4px}
+.intro {grid-area:intro; max-width:69ch; font-size:16.5px; line-height:1.68; color:var(--ink-2)}
+.intro p+p {margin-top:10px}
+.academic-links {display:flex;align-items:center;flex-wrap:wrap;gap:6px 24px;margin-top:22px}
+.academic-links a {display:inline-flex; align-items:center; gap:7px; color:var(--link);
+  min-height:40px; font-size:14px; font-weight:550; text-underline-offset:4px}
+.academic-links svg {height:17px;width:17px}
+.academic-links .cv-link {padding:0 16px; border-radius:5px; background:var(--accent); color:var(--paper)}
+.academic-links a:hover {text-decoration:underline}
+.themes {border-top:1px solid var(--line);padding:32px 0 36px}
+.themes ul {display:grid; grid-template-columns:repeat(3,1fr)}
+.themes li {padding-inline:clamp(22px,3vw,40px); border-left:1px solid var(--line)}
+.themes li:first-child {padding-left:0; border:0}
+.themes li:last-child {padding-right:0}
+.themes svg {color:var(--accent); width:42px}
+.themes h3 {font-size:21px; line-height:1.25; margin:12px 0 7px}
+.themes p {font-size:15px; line-height:1.6; color:var(--ink-2); text-wrap:pretty}
+button {cursor:pointer}
+#publications li:target {outline:1px solid var(--gold);outline-offset:7px}
+#publications li + li {border-top:1px solid var(--line);padding-top:20px}
+@media (width < 960px) {
+  .profile {grid-template-areas:"name photo" "intro intro"; grid-template-columns:1fr 146px; gap:24px}
+  .intro {max-width:none}
+  .themes h3 {font-size:19px}
+}
+@media (width < 740px) {
+  .profile {padding:28px 0;grid-template-columns:1fr clamp(76px,23vw,126px);gap:22px 10px}
+  .identity p:last-child {font-size:14px;line-height:1.45}
+  .identity p:last-child span {display:block; font-size:0}
+  .role {font-size:10px;letter-spacing:.08em}
+  .role::before {display:none}
+  .portrait {margin:0 5px 5px 0}
+  .portrait::before {inset:5px -5px -5px 5px}
+  h1 {font-size:clamp(30px,6vw,38px);text-wrap:balance;margin-top:7px}
+  .intro {font-size:15.5px}
+  .academic-links {gap:4px 16px; margin-top:16px}
+  .academic-links a {font-size:13.5px}
+  .themes {padding:24px 0}
+  .themes ul {grid-template-columns:1fr;gap:20px}
+  .themes li {padding:0;border:0;display:grid;grid-template-columns:38px 1fr;column-gap:14px}
+  .themes svg {width:36px;grid-row:span 2}
+  .themes h3 {margin:0 0 4px}
+  .themes p {font-size:14.5px}
+}
+@media print {
+  .profile {grid-template-columns:1fr 125px;grid-template-areas:"name photo" "intro intro";padding:0 0 18px}
+  section {break-inside:auto}
+  section li, section dl>div, .profile, .themes {break-inside:avoid}
+  h2,h3 {break-after:avoid}
+  dialog {display:none}
 }

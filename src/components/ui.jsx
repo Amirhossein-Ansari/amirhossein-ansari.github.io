@@ -1,12 +1,10 @@
-import { ArrowUpRight } from "lucide-react";
-
 /* A page section: title column (sticky on wide screens) + content column. */
 export function Section({ id, title, children }) {
   return (
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-20 border-t border-line py-10 md:py-12 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12"
+      className="scroll-mt-20 border-t border-line py-8 md:py-10 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12"
     >
       <div className="mb-6 lg:mb-0">
         <div className="lg:sticky lg:top-24">
@@ -31,47 +29,11 @@ export function ExtLink({ href, children, className = "prose-link" }) {
   );
 }
 
-/* Pill-shaped action button used in the profile header. */
 export function ActionLink({ href, icon, label, primary = false, external = true }) {
-  const base =
-    "inline-flex items-center gap-2 rounded-full px-4 py-2 text-[14px] font-medium transition-colors duration-200";
-  const look = primary
-    ? "bg-accent text-paper hover:opacity-90"
-    : "border border-line bg-card text-ink-2 hover:border-accent hover:text-accent";
   return (
-    <a href={href} className={`${base} ${look}`} {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-      {icon}
-      <span>{label}</span>
-      {external && !primary ? <ArrowUpRight className="h-3.5 w-3.5 opacity-50" aria-hidden="true" /> : null}
+    <a className={primary ? "cv-link" : undefined} href={href}
+      {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
+      {icon}{label}
     </a>
   );
-}
-
-/* Turns known phrases inside a plain string into links (first match of each). */
-export function Linkified({ text, links }) {
-  const parts = [];
-  let rest = text;
-  let key = 0;
-  const used = new Set();
-  while (rest.length) {
-    let best = null;
-    for (const phrase of Object.keys(links)) {
-      if (used.has(phrase)) continue;
-      const i = rest.indexOf(phrase);
-      if (i !== -1 && (best === null || i < best.i)) best = { i, phrase };
-    }
-    if (!best) {
-      parts.push(rest);
-      break;
-    }
-    if (best.i > 0) parts.push(rest.slice(0, best.i));
-    parts.push(
-      <ExtLink key={key++} href={links[best.phrase]}>
-        {best.phrase}
-      </ExtLink>
-    );
-    used.add(best.phrase);
-    rest = rest.slice(best.i + best.phrase.length);
-  }
-  return <>{parts}</>;
 }

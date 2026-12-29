@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { Check, Copy, Quote, X } from "lucide-react";
 import { copyText } from "../hooks.js";
 import { bibtex, ieee } from "../citation.js";
-import { ExtLink } from "./ui.jsx";
 
 const FILTERS = [
   { key: "all", label: "All" },
@@ -53,19 +52,19 @@ function CiteDialog({ pub, onClose }) {
         <div className="flex items-start justify-between gap-4">
           <div>
             <h2 id="cite-title" className="font-serif text-lg font-semibold">Cite this paper</h2>
-            <p className="mt-0.5 text-[13px] text-muted">{pub.title.split(":")[0]}</p>
+            <p className="mt-0.5 text-[13px] text-muted">{pub.title}</p>
           </div>
           <button
             type="button"
             onClick={() => ref.current.close()}
-            className="grid h-8 w-8 place-items-center rounded-full text-muted hover:bg-paper-2 hover:text-ink"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted hover:bg-paper-2 hover:text-ink"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div role="tablist" aria-label="Citation format" className="mt-4 inline-flex rounded-full border border-line p-1 text-[13px]">
+        <div role="group" aria-label="Citation format" className="mt-4 inline-flex rounded-full border border-line p-1 text-[13px]">
           {[
             ["ieee", "IEEE"],
             ["bibtex", "BibTeX"],
@@ -73,13 +72,12 @@ function CiteDialog({ pub, onClose }) {
             <button
               key={k}
               type="button"
-              role="tab"
-              aria-selected={format === k}
+              aria-pressed={format === k}
               onClick={() => {
                 setFormat(k);
                 setStatus("idle");
               }}
-              className={`rounded-full px-3 py-1 font-medium ${format === k ? "bg-accent text-paper" : "text-muted hover:text-ink"}`}
+              className={`rounded-md px-2 min-h-9 sm:px-3 font-medium ${format === k ? "bg-accent text-paper" : "text-muted hover:text-ink"}`}
             >
               {label}
             </button>
@@ -87,7 +85,8 @@ function CiteDialog({ pub, onClose }) {
         </div>
 
         <pre
-          className={`mt-4 max-h-72 overflow-auto rounded-md border border-line bg-paper-2 p-4 text-[13px] leading-6 whitespace-pre-wrap text-ink-2 ${
+          tabIndex={0}
+          className={`mt-4 [overflow-wrap:anywhere] max-h-72 overflow-auto rounded-md border border-line bg-paper-2 p-4 text-[13px] leading-6 whitespace-pre-wrap text-ink-2 ${
             format === "bibtex" ? "font-mono" : "font-sans"
           }`}
         >
@@ -113,11 +112,24 @@ function CiteDialog({ pub, onClose }) {
 }
 
 const actionCls =
-  "inline-flex items-center gap-1 rounded px-1.5 py-0.5 text-[13px] font-medium text-link transition-colors hover:bg-accent-soft";
+  "inline-flex items-center gap-1 rounded px-1.5 min-h-10 sm:min-h-8 text-[13px] font-medium text-link transition-colors hover:bg-accent-soft";
 
-export default function Publications({ items, me, scholarUrl }) {
+export default function Publications({ items, me }) {
   const [filter, setFilter] = useState("all");
   const [citing, setCiting] = useState(null);
+
+  useEffect(() => {
+    const revealPaper = () => {
+      const hash = window.location.hash.slice(1);
+      const paper = items.find((p) => "pub-" + p.id === hash);
+      if (paper && filter !== "all" && paper.type !== filter) {
+        setFilter("all");
+        requestAnimationFrame(() => document.getElementById(hash)?.scrollIntoView());
+      }
+    };
+    window.addEventListener("hashchange", revealPaper);
+    return () => window.removeEventListener("hashchange", revealPaper);
+  }, [items, filter]);
 
   const counts = useMemo(
     () => ({
@@ -141,22 +153,20 @@ export default function Publications({ items, me, scholarUrl }) {
 
   return (
     <div>
-      <div className="mb-7 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
-        <p className="text-[15px] leading-7 text-ink-2">
-          Peer-reviewed publications. See also <ExtLink href={scholarUrl}>Google Scholar</ExtLink>.
-        </p>
-        <div role="group" aria-label="Filter publications" className="no-print inline-flex self-start rounded-full border border-line bg-card p-1 text-[13px]">
+      <div className="no-print mb-5">
+        <p className="sr-only" role="status">{counts[filter]} {counts[filter] === 1 ? "paper" : "papers"} shown</p>
+        <div role="group" aria-label="Filter publications" className="flex flex-wrap gap-1 text-[13px] sm:text-[14px]">
           {FILTERS.map((f) => (
             <button
               key={f.key}
               type="button"
               onClick={() => setFilter(f.key)}
               aria-pressed={filter === f.key}
-              className={`rounded-full px-3 py-1 font-medium transition-colors ${
+              className={`rounded-md px-2 min-h-9 sm:px-3 font-medium transition-colors ${
                 filter === f.key ? "bg-accent text-paper" : "text-muted hover:text-ink"
               }`}
             >
-              {f.label} <span className="tabular-nums opacity-75">({counts[f.key]})</span>
+              {f.label} <span className="tabular-nums">({counts[f.key]})</span>
             </button>
           ))}
         </div>
@@ -171,17 +181,17 @@ export default function Publications({ items, me, scholarUrl }) {
             </h3>
             <ol className="space-y-6">
               {pubs.map((p) => (
-                <li key={p.id} id={`pub-${p.id}`} className="scroll-mt-24 grid grid-cols-[3.25rem_minmax(0,1fr)] gap-4 sm:gap-5">
+                <li key={p.id} id={`pub-${p.id}`} className="scroll-mt-24 grid gap-2 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-5">
                   <span
-                    className={`mt-1 block h-fit rounded-sm border px-1 py-0.5 text-center text-[11px] font-semibold tracking-wide ${
-                      p.type === "journal" ? "border-journal/40 text-journal" : "border-conf/40 text-conf"
+                    className={`mt-1 block w-fit sm:w-full h-fit text-[12px] font-bold tracking-wider ${
+                      p.type === "journal" ? "text-journal" : "text-conf"
                     }`}
                     title={p.type === "journal" ? "Journal article" : "Conference paper"}
                   >
                     {p.tag}
                   </span>
                   <div>
-                    <p className="font-serif text-[1.075rem] leading-snug font-semibold text-ink">
+                    <p className="font-serif text-[1.125rem] leading-snug font-semibold text-ink">
                       <a
                         href={p.url}
                         target="_blank"
@@ -202,7 +212,7 @@ export default function Publications({ items, me, scholarUrl }) {
                     </p>
                     <div className="no-print mt-1.5 -ml-1.5 flex flex-wrap items-center gap-x-1">
                       {p.doi ? (
-                        <a href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer" className={actionCls}>
+                        <a aria-label={`DOI for ${p.title}`} href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer" className={actionCls}>
                           DOI
                         </a>
                       ) : null}
@@ -211,7 +221,7 @@ export default function Publications({ items, me, scholarUrl }) {
                           PDF
                         </a>
                       ) : null}
-                      <button type="button" onClick={() => setCiting(p)} className={actionCls} aria-haspopup="dialog">
+                      <button type="button" onClick={() => setCiting(p)} aria-label={`Cite ${p.title}`} className={actionCls} aria-haspopup="dialog">
                         <Quote className="h-3.5 w-3.5" aria-hidden="true" />
                         Cite
                       </button>

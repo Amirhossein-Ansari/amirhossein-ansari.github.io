@@ -10,9 +10,8 @@ export const site = {
   url: "https://amirhossein-ansari.github.io/",
   title: "Amir Hossein Ansari — Embedded and Cyber-Physical Systems Research",
   description:
-    "Academic homepage of Amir Hossein Ansari (Sharif University of Technology): dependable, predictable, and resource-efficient real-time embedded and cyber-physical systems.",
-  lastUpdated: "December 2026",
-  lastUpdatedISO: "2026-12-12",
+    "Amir Hossein Ansari studies real-time scheduling, fault tolerance and power management in embedded and cyber-physical systems at Sharif University of Technology.",
+  lastUpdatedISO: "2026-12-29",
 };
 
 export const profile = {
@@ -21,7 +20,6 @@ export const profile = {
   familyName: "Ansari",
   shortName: "A. H. Ansari", // highlighted in author lists
   role: "Graduate Research Assistant", // keep identical to the CV
-  degree: "M.Sc. in Computer Engineering",
   institution: "Sharif University of Technology",
   institutionUrl: "https://en.sharif.ir/",
   department: "Department of Computer Engineering",
@@ -37,48 +35,27 @@ export const profile = {
   },
 };
 
-/* Biography (one string per paragraph). Phrases listed in `bioLinks` become links. */
 export const bio = [
-  "I received my M.Sc. in Computer Engineering from Sharif University of Technology (SUT) and my B.Sc. in Electrical Engineering from Shahed University. I am a research member of the Embedded Systems Research Laboratory (ESRLab) and the Cyber-Physical Systems Laboratory (CPSLab) at SUT, working with Dr. Alireza Ejlali and Dr. Mohsen Ansari.",
-  "My research focuses on the design and optimization of dependable, predictable, and resource-efficient real-time embedded and cyber-physical systems, with particular emphasis on real-time scheduling, fault-tolerant computing, power and thermal management, and adaptive resource allocation in heterogeneous multicore and edge computing systems.",
+  "I study how multicore embedded systems can meet deadlines and recover from faults while staying within power and temperature limits.",
+  "At Sharif, I work with the Embedded Systems Research Laboratory (ESRLab) and the Cyber-Physical Systems Laboratory (CPSLab). I also study when vehicles should offload tasks to nearby edge servers.",
 ];
-
-export const bioLinks = {
-  "Embedded Systems Research Laboratory (ESRLab)": "http://esrlab.ce.sharif.ir/",
-  "Cyber-Physical Systems Laboratory (CPSLab)": "http://cpslab.ce.sharif.edu/",
-  "Dr. Alireza Ejlali": "https://sharif.edu/~ejlali/",
-  "Dr. Mohsen Ansari": "https://sharif.edu/~ansari/",
-};
 
 export const researchThemes = [
   {
-    title: "Real-Time and Predictable Computing",
-    text: "Timing guarantees, schedulability, and task mapping and scheduling on multicore platforms.",
+    icon: "schedule",
+    title: "Real-time scheduling",
+    text: "Mapping interdependent tasks to heterogeneous cores so that critical tasks meet their deadlines.",
   },
   {
-    title: "Dependable Embedded Systems",
-    text: "Fault tolerance, reliability, and mixed-criticality computing.",
+    icon: "recovery",
+    title: "Fault tolerance",
+    text: "Combining fault recovery techniques to keep peak power within system limits.",
   },
   {
-    title: "Resource-Aware Computing",
-    text: "Energy-, power-, thermal-, and aging-aware resource management.",
+    icon: "thermal",
+    title: "Thermal management",
+    text: "Using temperature predictions to guide scheduling and study how heat affects hardware aging.",
   },
-  {
-    title: "Intelligent Cyber-Physical and Edge Systems",
-    text: "Adaptive scheduling, task offloading, and learning-assisted optimization.",
-  },
-];
-
-/* News, newest first. The first `NEWS_VISIBLE` items are shown; the rest sit
-   behind "Show older news". `pub` + `label`: the label text links to that publication. */
-export const NEWS_VISIBLE = 3;
-export const news = [
-  { date: "Apr 2026", text: "GLEAM appeared in the proceedings of DATE 2026.", pub: "gleam", label: "GLEAM" },
-  { date: "Mar 2026", text: "HAMLET was accepted in the IEEE Internet of Things Journal.", pub: "hamlet", label: "HAMLET" },
-  { date: "Feb 2026", text: "Pilot was accepted in IEEE Transactions on Parallel and Distributed Systems.", pub: "pilot", label: "Pilot" },
-  { date: "Jan 2025", text: "Our two-state energy-efficient reliability-aware strategy was accepted in IEEE Embedded Systems Letters.", pub: "two-state", label: "two-state energy-efficient reliability-aware strategy" },
-  { date: "Dec 2024", text: "Received the M.Sc. in Computer Engineering from Sharif University of Technology." },
-  { date: "May 2024", text: "TAFT was accepted in IEEE Embedded Systems Letters.", pub: "taft", label: "TAFT" },
 ];
 
 /* Publications, newest first. Bibliographic data verified against the
@@ -86,21 +63,21 @@ export const news = [
    `authorsFull` is used for BibTeX. */
 export const publications = [
   {
-    id: "pilot",
-    title: "Pilot: Power-Aware Hybrid Fault Tolerance in Multi-core Embedded Systems",
-    authors: "A. H. Ansari, M. Esnaashari, S. Safari, M. Ansari, A. Ejlali, and J. Henkel",
-    authorsFull: ["Amir Hossein Ansari", "Moein Esnaashari", "Sepideh Safari", "Mohsen Ansari", "Alireza Ejlali", "J{\\\"o}rg Henkel"],
-    venue: "IEEE Transactions on Parallel and Distributed Systems",
-    venueShort: "IEEE TPDS",
-    tag: "TPDS",
+    id: "two-state",
+    title: "A Two-State Energy-Efficient Reliability-Aware Strategy in Embedded Systems",
+    authors: "A. M. Rasouli, A. H. Ansari, M. Esnaashari, S. Safari, and M. Ansari",
+    authorsFull: ["Amir Mahdi Rasouli", "Amir Hossein Ansari", "Moein Esnaashari", "Sepideh Safari", "Mohsen Ansari"],
+    venue: "IEEE Embedded Systems Letters",
+    venueShort: "IEEE ESL",
+    tag: "ESL",
     type: "journal",
     year: 2026,
-    month: "Mar",
-    volume: "37",
-    number: "3",
-    pages: "726–743",
-    doi: "10.1109/TPDS.2026.3655842",
-    url: "https://ieeexplore.ieee.org/abstract/document/11359070",
+    month: "Aug",
+    volume: "18",
+    number: "4",
+    pages: "324–327",
+    doi: "10.1109/LES.2025.3642205",
+    url: "https://ieeexplore.ieee.org/abstract/document/11289486",
   },
   {
     id: "hamlet",
@@ -133,24 +110,23 @@ export const publications = [
     pages: "1–7",
     doi: "10.23919/DATE69613.2026.11539598",
     url: "https://doi.org/10.23919/DATE69613.2026.11539598",
-    pdf: "https://past.date-conference.com/proceedings-archive/2026/DATA/1150.pdf",
   },
   {
-    id: "two-state",
-    title: "A Two-State Energy-Efficient Reliability-Aware Strategy in Embedded Systems",
-    authors: "A. M. Rasouli, A. H. Ansari, M. Esnaashari, S. Safari, and M. Ansari",
-    authorsFull: ["Amir Mahdi Rasouli", "Amir Hossein Ansari", "Moein Esnaashari", "Sepideh Safari", "Mohsen Ansari"],
-    venue: "IEEE Embedded Systems Letters",
-    venueShort: "IEEE ESL",
-    tag: "ESL",
+    id: "pilot",
+    title: "Pilot: Power-Aware Hybrid Fault Tolerance in Multi-Core Embedded Systems",
+    authors: "A. H. Ansari, M. Esnaashari, S. Safari, M. Ansari, A. Ejlali, and J. Henkel",
+    authorsFull: ["Amir Hossein Ansari", "Moein Esnaashari", "Sepideh Safari", "Mohsen Ansari", "Alireza Ejlali", "J{\\\"o}rg Henkel"],
+    venue: "IEEE Transactions on Parallel and Distributed Systems",
+    venueShort: "IEEE TPDS",
+    tag: "TPDS",
     type: "journal",
     year: 2026,
-    month: "Aug",
-    volume: "18",
-    number: "4",
-    pages: "324–327",
-    doi: "10.1109/LES.2025.3642205",
-    url: "https://ieeexplore.ieee.org/abstract/document/11289486",
+    month: "Mar",
+    volume: "37",
+    number: "3",
+    pages: "726–743",
+    doi: "10.1109/TPDS.2026.3655842",
+    url: "https://ieeexplore.ieee.org/abstract/document/11359070",
   },
   {
     id: "taft",
@@ -175,11 +151,9 @@ export const education = [
   {
     degree: "M.Sc. in Computer Engineering",
     school: "Sharif University of Technology",
-    schoolUrl: "https://en.sharif.ir/",
     period: "Sep 2022 – Dec 2024",
     gpa: "18.80 / 20.00",
     supervisor: "Dr. Alireza Ejlali",
-    supervisorUrl: "https://sharif.edu/~ejlali/",
     thesisLabel: "Thesis research",
     thesis: "Hybrid fault tolerance and peak-power-aware scheduling in multicore embedded systems under timing constraints.",
   },
@@ -190,8 +164,8 @@ export const education = [
     period: "Sep 2018 – Sep 2022",
     gpa: "17.51 / 20.00",
     supervisor: "Dr. Mohsen Jalali",
-    thesisLabel: "Thesis",
-    thesis: "Implementation of ARM Cortex-M1 Processor on FPGA with Embedded System Applications.",
+    thesisLabel: "Thesis research",
+    thesis: "FPGA implementation of an ARM Cortex-M1 processor for embedded applications.",
   },
 ];
 
@@ -203,23 +177,21 @@ export const experience = [
     role: "Graduate Research Assistant",
     period: "2024 – Present",
     supervisor: "Dr. Mohsen Ansari",
-    supervisorUrl: "https://sharif.edu/~ansari/",
     bullets: [
-      "Investigating real-time scheduling, task mapping, and offloading in heterogeneous cyber-physical and edge computing systems.",
-      "Developing learning-assisted resource management for DAG workloads, mixed-criticality applications, and distributed computing environments.",
+      "I develop scheduling and offloading policies for real-time workloads in vehicular fog computing.",
+      "I model task dependencies as directed acyclic graphs and use deep reinforcement learning to study resource allocation at the edge.",
     ],
   },
   {
     lab: "Embedded Systems Research Laboratory (ESRLab)",
-    labUrl: "http://esrlab.ce.sharif.ir/",
+    labUrl: "https://esrlab.ce.sharif.ir/",
     org: "Sharif University of Technology",
     role: "Graduate Research Assistant",
     period: "2022 – Present",
     supervisor: "Dr. Alireza Ejlali",
-    supervisorUrl: "https://sharif.edu/~ejlali/",
     bullets: [
-      "Developed power-aware and fault-tolerant scheduling and mapping techniques for reliable multicore embedded systems under timing and resource constraints.",
-      "Investigated architectural, power, and thermal behavior with gem5, McPAT, and HotSpot, incorporating learning-assisted approaches for adaptive thermal management.",
+      "I developed hybrid fault-tolerance techniques for multicore systems with deadlines and peak power limits.",
+      "I use gem5, McPAT and HotSpot to evaluate scheduling decisions and LSTM models to predict processor temperatures.",
     ],
   },
   {
@@ -228,7 +200,7 @@ export const experience = [
     role: "Undergraduate Research Assistant",
     period: "2021 – 2022",
     bullets: [
-      "Implemented and evaluated an FPGA-based ARM Cortex-M1 processor using Verilog/VHDL and Xilinx Vivado, with emphasis on pipeline design and interrupt handling.",
+      "I implemented an ARM Cortex-M1 processor on an FPGA and evaluated its pipeline and interrupt handling in Xilinx Vivado.",
     ],
   },
 ];
@@ -294,8 +266,8 @@ export const service = [
 ];
 
 export const honors = [
-  "Ranked 21st among approximately 15,000 candidates in the Iranian National M.Sc. Entrance Examination.",
-  "Ranked 3rd among Electrical Engineering undergraduate students at Shahed University.",
+  "Ranked 21st among approximately 15,000 candidates in Iran’s national master’s entrance examination.",
+  "Ranked 3rd among electrical engineering undergraduates at Shahed University.",
 ];
 
 export const skills = [

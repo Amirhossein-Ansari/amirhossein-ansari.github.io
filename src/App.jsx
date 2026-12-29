@@ -1,15 +1,12 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { ArrowUp, FileText, Mail, Menu, Moon, Sun, X } from "lucide-react";
 
 import {
-  NEWS_VISIBLE,
   bio,
-  bioLinks,
   education,
   experience,
   honors,
   languages,
-  news,
   profile,
   publications,
   researchThemes,
@@ -19,14 +16,16 @@ import {
   teaching,
 } from "./data/content.js";
 import { useScrollSpy, useTheme } from "./hooks.js";
-import { ActionLink, ExtLink, Linkified, Section } from "./components/ui.jsx";
+import { ActionLink, ExtLink, Section } from "./components/ui.jsx";
 import { GitHubIcon, LinkedInIcon, ScholarIcon } from "./components/BrandIcons.jsx";
+import ResearchMark from "./components/ResearchMark.jsx";
 import Publications from "./components/Publications.jsx";
 
 const NAV = [
   { id: "about", label: "About" },
   { id: "research", label: "Research" },
   { id: "publications", label: "Publications" },
+  { id: "education", label: "Education" },
   { id: "experience", label: "Experience" },
   { id: "teaching", label: "Teaching" },
 ];
@@ -38,10 +37,16 @@ const NAV_IDS = NAV.map((n) => n.id);
 function Header({ theme, onToggleTheme }) {
   const active = useScrollSpy(NAV_IDS);
   const [open, setOpen] = useState(false);
+  const trigger = useRef(null);
 
   useEffect(() => {
     if (!open) return undefined;
-    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    const onKey = (e) => {
+      if (e.key === "Escape") {
+        setOpen(false);
+        trigger.current?.focus();
+      }
+    };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
@@ -49,16 +54,17 @@ function Header({ theme, onToggleTheme }) {
   const themeLabel = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 
   return (
-    <header className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-3" onClick={() => setOpen(false)}>
+    <header onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }} className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
+      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-5 sm:px-8">
+        <a href="#top" className="flex items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
           <span
             aria-hidden="true"
             className="grid h-9 w-9 place-items-center rounded-md bg-accent font-serif text-[15px] font-bold tracking-tight text-paper"
           >
             AH
           </span>
-          <span className="font-serif text-[17px] font-semibold tracking-tight text-ink">{profile.name}</span>
+          <span className="max-[360px]:sr-only font-serif text-[17px] font-semibold tracking-tight text-ink">{profile.name}</span>
+          <span className="sr-only">Back to top</span>
         </a>
 
         <nav aria-label="Sections" className="hidden lg:block">
@@ -111,7 +117,8 @@ function Header({ theme, onToggleTheme }) {
             className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-paper-2 hover:text-ink lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
-            aria-controls="mobile-nav"
+            ref={trigger}
+            aria-controls={open ? "mobile-nav" : undefined}
           >
             {open ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -119,12 +126,13 @@ function Header({ theme, onToggleTheme }) {
       </div>
 
       {open ? (
-        <nav id="mobile-nav" aria-label="Sections" className="border-t border-line bg-paper lg:hidden">
-          <ul className="mx-auto max-w-6xl px-5 py-2 sm:px-8">
+        <nav id="mobile-nav" aria-label="Sections" className="absolute inset-x-0 max-h-[calc(100dvh-4rem)] overflow-auto border-y border-line bg-paper lg:hidden">
+          <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-3 px-5 py-2 sm:px-8">
             {NAV.map((n) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
+                  aria-current={active === n.id ? "true" : undefined}
                   onClick={() => setOpen(false)}
                   className={`block py-2.5 text-[15px] ${active === n.id ? "font-semibold text-ink" : "text-ink-2"}`}
                 >
@@ -133,7 +141,7 @@ function Header({ theme, onToggleTheme }) {
               </li>
             ))}
             <li>
-              <a href={profile.cv} target="_blank" rel="noopener noreferrer" className="block py-2.5 text-[15px] text-link">
+              <a href={profile.cv} onClick={() => setOpen(false)} target="_blank" rel="noopener noreferrer" className="block py-2.5 text-[15px] text-link">
                 Curriculum Vitae (PDF)
               </a>
             </li>
@@ -149,113 +157,48 @@ function Header({ theme, onToggleTheme }) {
 /* ------------------------------------------------------------------ */
 function Profile() {
   return (
-    <section id="about" aria-label="About" className="scroll-mt-20 pt-10 pb-10 md:pt-12 md:pb-12">
-      <div className="grid items-start gap-8 md:grid-cols-[minmax(0,1fr)_230px] md:gap-12 lg:grid-cols-[minmax(0,1fr)_250px]">
-        <div className="order-2 md:order-1">
-          <p className="text-[12.5px] font-semibold tracking-[0.16em] text-gold-text uppercase">{profile.role}</p>
-          <h1 className="mt-3 font-serif text-[2.1rem] leading-[1.1] font-semibold tracking-tight text-ink sm:text-[2.6rem]">
-            {profile.name}
-          </h1>
-          <p className="mt-2 text-[16px] text-ink-2">
-            <span className="font-medium">{profile.degree}</span>
-            <span className="text-muted"> · </span>
-            {profile.institution}
-          </p>
-
-          <div className="mt-6 max-w-[42rem] space-y-4 text-[16.5px] leading-[1.75] text-ink-2">
-            {bio.map((para) => (
-              <p key={para.slice(0, 24)}>
-                <Linkified text={para} links={bioLinks} />
-              </p>
-            ))}
-          </div>
-
-          <div className="no-print mt-7 flex flex-wrap gap-2.5">
-            <ActionLink href={profile.cv} primary icon={<FileText className="h-4 w-4" />} label="CV" />
-            <ActionLink href={`mailto:${profile.email}`} external={false} icon={<Mail className="h-4 w-4" />} label="Email" />
-            <ActionLink href={profile.links.scholar} icon={<ScholarIcon />} label="Google Scholar" />
-            <ActionLink href={profile.links.linkedin} icon={<LinkedInIcon />} label="LinkedIn" />
-            <ActionLink href={profile.links.github} icon={<GitHubIcon />} label="GitHub" />
-          </div>
+    <section id="about" aria-labelledby="name" className="profile scroll-mt-20">
+      <div className="identity">
+        <p className="role">{profile.role}</p>
+        <h1 id="name" className="font-serif font-semibold tracking-tight">{profile.name}</h1>
+        <p className="mt-2 text-[16px] font-medium text-accent">
+          {education[0].degree} <span className="text-gold" aria-hidden="true"> · </span>
+          {profile.institution}
+        </p>
+      </div>
+      <picture className="portrait">
+        <source srcSet={profile.photoWebp} type="image/webp" />
+        <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="640" height="640" fetchPriority="high" />
+      </picture>
+      <div className="intro">
+        {bio.map((para) => <p key={para}>{para}</p>)}
+        <div className="academic-links no-print">
+          <ActionLink href={profile.cv} primary icon={<FileText />} label="CV (PDF)" />
+          <ActionLink href={`mailto:${profile.email}`} external={false} icon={<Mail />} label="Email" />
+          <ActionLink href={profile.links.scholar} icon={<ScholarIcon />} label="Google Scholar" />
+          <ActionLink href={profile.links.linkedin} icon={<LinkedInIcon />} label="LinkedIn" />
+          <ActionLink href={profile.links.github} icon={<GitHubIcon />} label="GitHub" />
         </div>
-
-        <div className="order-1 mx-auto w-44 sm:w-52 md:order-2 md:mx-0 md:w-full">
-          <div className="rounded-md border border-line bg-card p-2 shadow-[0_8px_24px_-14px_rgba(16,24,40,0.3)]">
-            <picture>
-              <source srcSet={profile.photoWebp} type="image/webp" />
-              <img
-                src={profile.photo}
-                alt={`Portrait of ${profile.name}`}
-                width="640"
-                height="640"
-                fetchPriority="high"
-                className="block aspect-square w-full rounded-[3px] object-cover"
-              />
-            </picture>
-          </div>
-        </div>
+        <p className="hidden print:block">{profile.email}</p>
       </div>
     </section>
   );
 }
 
-/* ------------------------------------------------------------------ */
-/* Sections                                                            */
-/* ------------------------------------------------------------------ */
 function ResearchThemes() {
   return (
-    <ul className="grid gap-x-10 gap-y-6 sm:grid-cols-2">
-      {researchThemes.map((t) => (
-        <li key={t.title} className="border-l-2 border-line pl-4">
-          <h3 className="font-serif text-[1.1rem] leading-snug font-semibold text-ink">{t.title}</h3>
-          <p className="mt-1 text-[15px] leading-6 text-ink-2">{t.text}</p>
-        </li>
-      ))}
-    </ul>
-  );
-}
-
-function NewsText({ item }) {
-  const i = item.label ? item.text.indexOf(item.label) : -1;
-  if (i === -1) return <>{item.text}</>;
-  return (
-    <>
-      {item.text.slice(0, i)}
-      <a href={`#pub-${item.pub}`} className="prose-link">
-        {item.label}
-      </a>
-      {item.text.slice(i + item.label.length)}
-    </>
-  );
-}
-
-function News() {
-  const [showAll, setShowAll] = useState(false);
-  const older = news.length - NEWS_VISIBLE;
-  const shown = showAll ? news : news.slice(0, NEWS_VISIBLE);
-  return (
-    <div>
-      <ul className="divide-y divide-line border-y border-line">
-        {shown.map((n) => (
-          <li key={n.date + n.text} className="grid grid-cols-[5.5rem_minmax(0,1fr)] gap-4 py-3 sm:grid-cols-[6.5rem_minmax(0,1fr)]">
-            <span className="pt-0.5 text-[13.5px] font-medium text-muted tabular-nums">{n.date}</span>
-            <span className="text-[15.5px] leading-7 text-ink-2">
-              <NewsText item={n} />
-            </span>
+    <section id="research" className="themes scroll-mt-20" aria-labelledby="research-title">
+      <h2 id="research-title" className="sr-only">Research interests</h2>
+      <ul>
+        {researchThemes.map((theme) => (
+          <li key={theme.icon}>
+            <ResearchMark kind={theme.icon} />
+            <h3 className="font-serif font-semibold">{theme.title}</h3>
+            <p>{theme.text}</p>
           </li>
         ))}
       </ul>
-      {older > 0 ? (
-        <button
-          type="button"
-          onClick={() => setShowAll((s) => !s)}
-          aria-expanded={showAll}
-          className="no-print mt-3 text-[14px] font-medium text-link hover:underline"
-        >
-          {showAll ? "Show fewer" : `Show older news (${older})`}
-        </button>
-      ) : null}
-    </div>
+    </section>
   );
 }
 
@@ -328,14 +271,7 @@ function Experience() {
               </>
             ) : null}
           </p>
-          <ul className="mt-3 space-y-1.5 text-[15.5px] leading-7 text-ink-2">
-            {x.bullets.map((b) => (
-              <li key={b} className="relative pl-5">
-                <span aria-hidden="true" className="absolute top-[0.85em] left-0 h-px w-2.5 bg-muted" />
-                {b}
-              </li>
-            ))}
-          </ul>
+          <p className="mt-2 max-w-[75ch] text-[15.5px] leading-7 text-ink-2">{x.bullets.join(" ")}</p>
         </TimelineItem>
       ))}
     </Timeline>
@@ -423,12 +359,10 @@ function Footer() {
     <footer className="border-t border-line">
       <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[14px] text-muted sm:px-8 md:flex-row md:items-center md:justify-between">
         <p>
-          © {site.lastUpdatedISO.slice(0, 4)} {profile.name} · Last updated {site.lastUpdated}
+          <a className="prose-link" href={`mailto:${profile.email}`}>{profile.email}</a><br />
+          © {site.lastUpdatedISO.slice(0, 4)} {profile.name} · Last updated {new Date(site.lastUpdatedISO).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}
         </p>
         <div className="no-print -ml-2 flex items-center gap-1 md:ml-0">
-          <a className={iconLink} href={`mailto:${profile.email}`} aria-label="Email">
-            <Mail className="h-4 w-4" />
-          </a>
           <a className={iconLink} href={profile.links.scholar} target="_blank" rel="noopener noreferrer" aria-label="Google Scholar">
             <ScholarIcon />
           </a>
@@ -465,14 +399,9 @@ export default function App() {
 
       <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8">
         <Profile />
-        <Section id="research" title="Research Interests">
-          <ResearchThemes />
-        </Section>
-        <Section id="news" title="Recent News">
-          <News />
-        </Section>
+        <ResearchThemes />
         <Section id="publications" title="Publications">
-          <Publications items={publications} me={profile.shortName} scholarUrl={profile.links.scholar} />
+          <Publications items={publications} me={profile.shortName} />
         </Section>
         <Section id="education" title="Education">
           <Education />

@@ -25,12 +25,12 @@ const tex = (s) => s.replace(/&/g, "\\&").replace(/–/g, "--");
 /* BibTeX entry. */
 export function bibtex(p) {
   const family = p.authorsFull[0].split(" ").pop().toLowerCase().replace(/[^a-z]/g, "");
-  const word = p.title.split(/[\s:]+/)[0].toLowerCase().replace(/[^a-z0-9]/g, "");
+  const word = p.id.replace(/[^a-z0-9]/gi, "");
   const key = `${family}${p.year}${word}`;
   const isConf = p.type === "conference";
   const fields = [
     ["author", p.authorsFull.join(" and ")],
-    ["title", tex(p.title)],
+    ["title", `{${tex(p.title)}}`],
     [isConf ? "booktitle" : "journal", tex(p.venue)],
     ["year", String(p.year)],
     ["volume", p.volume],

@@ -23,7 +23,7 @@ export function buildHead() {
       image: abs(profile.photo),
       email: `mailto:${profile.email}`,
       jobTitle: profile.role,
-      description: bio[1],
+      description: bio[0],
       affiliation: {
         "@type": "CollegeOrUniversity",
         name: profile.institution,
