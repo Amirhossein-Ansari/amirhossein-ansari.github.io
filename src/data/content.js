@@ -42,19 +42,19 @@ export const bio = [
 
 export const researchThemes = [
   {
-    icon: "schedule",
-    title: "Real-time scheduling",
-    text: "Mapping interdependent tasks to heterogeneous cores so that critical tasks meet their deadlines.",
+    icon: "embedded-ml",
+    title: "Embedded Machine Learning",
+    text: "Using LSTM models to predict processor temperatures in embedded systems.",
   },
   {
-    icon: "recovery",
-    title: "Fault tolerance",
-    text: "Combining fault recovery techniques to keep peak power within system limits.",
+    icon: "cps",
+    title: "Cyber-Physical Systems",
+    text: "Scheduling tasks to meet deadlines without exceeding power limits.",
   },
   {
-    icon: "thermal",
-    title: "Thermal management",
-    text: "Using temperature predictions to guide scheduling and study how heat affects hardware aging.",
+    icon: "iot",
+    title: "IoT Systems",
+    text: "Mapping tasks to processor cores to reduce energy consumption in IoT devices.",
   },
 ];
 
