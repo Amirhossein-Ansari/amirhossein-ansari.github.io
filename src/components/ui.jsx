@@ -4,12 +4,12 @@ export function Section({ id, icon: Icon, title, children }) {
     <section
       id={id}
       aria-labelledby={`${id}-title`}
-      className="scroll-mt-20 border-t border-line py-8 md:py-10 lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-12"
+      className="page-section"
     >
-      <div className="mb-6 lg:mb-0">
-        <div className="flex items-center gap-3 lg:sticky lg:top-24 lg:flex-col lg:items-start lg:gap-2">
-          <Icon aria-hidden="true" className="size-6 shrink-0 text-gold-text lg:size-7" strokeWidth={1.65} />
-          <h2 id={`${id}-title`} className="font-serif text-[1.6rem] leading-tight font-semibold tracking-tight text-ink">
+      <div className="section-rail">
+        <div className="section-heading">
+          <Icon aria-hidden="true" className="section-icon" strokeWidth={1.65} />
+          <h2 id={`${id}-title`} className="section-title">
             {title}
           </h2>
         </div>
@@ -31,7 +31,7 @@ export function ExtLink({ href, children, className = "prose-link" }) {
 
 export function ActionLink({ href, icon, label, primary = false, external = true }) {
   return (
-    <a className={primary ? "cv-link" : undefined} href={href}
+    <a className={primary ? "control primary-control" : "control"} href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
       {icon}{label}
     </a>

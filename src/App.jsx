@@ -57,36 +57,32 @@ function Header({ theme, onToggleTheme }) {
   const themeLabel = theme === "dark" ? "Switch to light theme" : "Switch to dark theme";
 
   return (
-    <header onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }} className="sticky top-0 z-50 border-b border-line bg-paper/90 backdrop-blur-md">
-      <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-2 px-5 sm:px-8">
-        <a href="#top" className="flex items-center gap-2 sm:gap-3" onClick={() => setOpen(false)}>
+    <header onBlur={(e) => { if (!e.currentTarget.contains(e.relatedTarget)) setOpen(false); }} className="site-header">
+      <div className="container-width header-row">
+        <a href="#top" className="brand" onClick={() => setOpen(false)}>
           <span
             aria-hidden="true"
-            className="grid h-9 w-9 place-items-center rounded-md bg-accent font-serif text-[15px] font-bold tracking-tight text-paper"
+            className="monogram"
           >
             AH
           </span>
-          <span className="max-[360px]:sr-only font-serif text-[17px] font-semibold tracking-tight text-ink">{profile.name}</span>
+          <span className="brand-name max-[360px]:sr-only">{profile.name}</span>
           <span className="sr-only">Back to top</span>
         </a>
 
-        <nav aria-label="Sections" className="hidden lg:block">
+        <nav aria-label="Sections" className="desktop-nav hidden lg:block">
           <ul className="flex items-center gap-1">
             {NAV.map((n) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
                   aria-current={active === n.id ? "true" : undefined}
-                  className={`relative rounded-md px-3 py-1.5 text-[14px] font-medium transition-colors ${
-                    active === n.id ? "text-ink" : "text-muted hover:text-ink"
-                  }`}
+                  className="nav-link"
                 >
                   {n.label}
                   <span
                     aria-hidden="true"
-                    className={`absolute inset-x-3 -bottom-[17px] h-[2px] rounded-full bg-accent transition-opacity ${
-                      active === n.id ? "opacity-100" : "opacity-0"
-                    }`}
+                    className="nav-indicator"
                   />
                 </a>
               </li>
@@ -96,7 +92,7 @@ function Header({ theme, onToggleTheme }) {
                 href={profile.cv}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 rounded-full border border-line px-3 py-1.5 text-[14px] font-medium text-ink-2 transition-colors hover:border-accent hover:text-accent"
+                className="control outline-control header-cv"
               >
                 <FileText className="h-3.5 w-3.5" aria-hidden="true" /> CV
               </a>
@@ -104,11 +100,11 @@ function Header({ theme, onToggleTheme }) {
           </ul>
         </nav>
 
-        <div className="flex items-center gap-1 lg:-mr-2">
+        <div className="header-actions">
           <button
             type="button"
             onClick={onToggleTheme}
-            className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-paper-2 hover:text-ink"
+            className="icon-control"
             aria-label={themeLabel}
             title={themeLabel}
           >
@@ -117,7 +113,7 @@ function Header({ theme, onToggleTheme }) {
           <button
             type="button"
             onClick={() => setOpen((o) => !o)}
-            className="grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-paper-2 hover:text-ink lg:hidden"
+            className="icon-control lg:hidden"
             aria-label={open ? "Close menu" : "Open menu"}
             aria-expanded={open}
             ref={trigger}
@@ -129,22 +125,22 @@ function Header({ theme, onToggleTheme }) {
       </div>
 
       {open ? (
-        <nav id="mobile-nav" aria-label="Sections" className="absolute inset-x-0 max-h-[calc(100dvh-4rem)] overflow-auto border-y border-line bg-paper lg:hidden">
-          <ul className="mx-auto grid max-w-6xl grid-cols-2 gap-x-3 px-5 py-2 sm:px-8">
+        <nav id="mobile-nav" aria-label="Sections" className="mobile-nav lg:hidden">
+          <ul className="container-width mobile-grid">
             {NAV.map((n) => (
               <li key={n.id}>
                 <a
                   href={`#${n.id}`}
                   aria-current={active === n.id ? "true" : undefined}
                   onClick={() => setOpen(false)}
-                  className={`block py-2.5 text-[15px] ${active === n.id ? "font-semibold text-ink" : "text-ink-2"}`}
+                  className="nav-link"
                 >
                   {n.label}
                 </a>
               </li>
             ))}
             <li>
-              <a href={profile.cv} onClick={() => setOpen(false)} target="_blank" rel="noopener noreferrer" className="block py-2.5 text-[15px] text-link">
+              <a href={profile.cv} onClick={() => setOpen(false)} target="_blank" rel="noopener noreferrer" className="nav-link text-link">
                 Curriculum Vitae (PDF)
               </a>
             </li>
@@ -173,7 +169,9 @@ function Profile() {
         <img src={profile.photo} alt={`Portrait of ${profile.name}`} width="640" height="640" fetchPriority="high" />
       </picture>
       <div className="intro">
-        {bio.map((para) => <p key={para}>{para}</p>)}
+        <div className="biography">
+          {bio.map((para) => <p key={para}>{para}</p>)}
+        </div>
         <div className="academic-links no-print">
           <ActionLink href={profile.cv} primary icon={<FileText />} label="CV (PDF)" />
           <ActionLink href={`mailto:${profile.email}`} external={false} icon={<Mail />} label="Email" />
@@ -204,7 +202,7 @@ function ResearchThemes() {
 }
 
 function Timeline({ children }) {
-  return <ol className="relative space-y-9 border-l border-line pl-7 sm:pl-8">{children}</ol>;
+  return <ol className="timeline">{children}</ol>;
 }
 
 function TimelineItem({ period, children }) {
@@ -212,9 +210,9 @@ function TimelineItem({ period, children }) {
     <li className="relative">
       <span
         aria-hidden="true"
-        className="absolute top-[7px] -left-[33px] h-2.5 w-2.5 rounded-full border-2 border-paper bg-accent sm:-left-[37px]"
+        className="timeline-dot"
       />
-      <p className="text-[13px] font-semibold text-muted tabular-nums">{period}</p>
+      <p className="period">{period}</p>
       {children}
     </li>
   );
@@ -222,8 +220,8 @@ function TimelineItem({ period, children }) {
 
 function Meta({ label, children }) {
   return (
-    <div className="grid gap-0.5 sm:grid-cols-[8rem_minmax(0,1fr)] sm:gap-4">
-      <dt className="text-[13.5px] text-muted sm:text-[15px]">{label}</dt>
+    <div className="record meta-row">
+      <dt className="text-muted">{label}</dt>
       <dd className="text-ink-2">{children}</dd>
     </div>
   );
@@ -234,11 +232,11 @@ function Education() {
     <Timeline>
       {education.map((e) => (
         <TimelineItem key={e.degree} period={e.period}>
-          <h3 className="mt-1 font-serif text-[1.25rem] leading-snug font-semibold text-ink">{e.degree}</h3>
-          <p className="mt-0.5 text-[15.5px]">
+          <h3 className="item-title">{e.degree}</h3>
+          <p className="mt-1">
             <ExtLink href={e.schoolUrl}>{e.school}</ExtLink>
           </p>
-          <dl className="mt-3 space-y-1.5 text-[15px] leading-6">
+          <dl className="meta-list">
             <Meta label="CGPA">
               <span className="tabular-nums">{e.gpa}</span>
             </Meta>
@@ -258,12 +256,12 @@ function Experience() {
     <Timeline>
       {experience.map((x) => (
         <TimelineItem key={x.lab} period={x.period}>
-          <h3 className="mt-1 font-serif text-[1.25rem] leading-snug font-semibold text-ink">
+          <h3 className="item-title">
             <ExtLink href={x.labUrl} className="hover:text-link hover:underline decoration-link/40 underline-offset-4">
               {x.lab}
             </ExtLink>
           </h3>
-          <p className="mt-0.5 text-[15px] text-ink-2">
+          <p className="mt-1 text-ink-2">
             {x.role}, {x.org}
             {x.supervisor ? (
               <>
@@ -272,7 +270,7 @@ function Experience() {
               </>
             ) : null}
           </p>
-          <p className="mt-2 max-w-[75ch] text-[15.5px] leading-7 text-ink-2">{x.bullets.join(" ")}</p>
+          <p className="mt-3 text-ink-2">{x.bullets.join(" ")}</p>
         </TimelineItem>
       ))}
     </Timeline>
@@ -282,20 +280,20 @@ function Experience() {
 function Teaching() {
   return (
     <div className="space-y-8">
-      <p className="text-[15.5px] font-medium text-ink">
+      <p className="font-medium text-ink">
         {profile.institution} <span className="font-normal text-muted">— {profile.department}</span>
       </p>
       {teaching.map((g) => (
         <div key={g.group}>
-          <h3 className="mb-2 font-serif text-[1.1rem] font-semibold text-ink">{g.group}</h3>
+          <h3 className="item-title mb-3">{g.group}</h3>
           <ul className="divide-y divide-line border-y border-line">
             {g.items.map((it) => (
-              <li key={it.course + it.instructor} className="grid gap-x-6 gap-y-0.5 py-2.5 text-[15px] sm:grid-cols-[minmax(0,1fr)_auto]">
+              <li key={it.course + it.instructor} className="record course">
                 <span>
                   <span className="text-ink">{it.course}</span>
                   <span className="text-muted"> — {it.instructor}</span>
                 </span>
-                <span className="text-[14px] text-muted tabular-nums sm:text-right">{it.terms}</span>
+                <span className="course-terms">{it.terms}</span>
               </li>
             ))}
           </ul>
@@ -309,10 +307,10 @@ function Service() {
   return (
     <dl className="divide-y divide-line border-y border-line">
       {service.map((g) => (
-        <div key={g.group} className="grid gap-2 py-4 sm:grid-cols-[12rem_minmax(0,1fr)] sm:gap-6">
-          <dt className="font-serif text-[1.05rem] font-semibold text-ink">{g.group}</dt>
+        <div key={g.group} className="record service-row">
+          <dt className="record-title">{g.group}</dt>
           <dd>
-            <ul className="space-y-1 text-[15px] leading-6 text-ink-2">
+            <ul className="space-y-2 text-ink-2">
               {g.items.map((it) => (
                 <li key={it}>{it}</li>
               ))}
@@ -326,10 +324,10 @@ function Service() {
 
 function Honors() {
   return (
-    <ul className="space-y-2 text-[15.5px] leading-7 text-ink-2">
+    <ul className="space-y-4 text-ink-2">
       {honors.map((h) => (
         <li key={h} className="relative pl-5">
-          <span aria-hidden="true" className="absolute top-[0.85em] left-0 h-px w-2.5 bg-muted" />
+          <span aria-hidden="true" className="honor-dot" />
           {h}
         </li>
       ))}
@@ -339,9 +337,9 @@ function Honors() {
 
 function Skills() {
   return (
-    <dl className="divide-y divide-line border-y border-line text-[15px] leading-6">
+    <dl className="divide-y divide-line border-y border-line">
       {[...skills, ["Languages", languages]].map(([cat, list]) => (
-        <div key={cat} className="grid gap-0.5 py-2.5 sm:grid-cols-[15rem_minmax(0,1fr)] sm:gap-6">
+        <div key={cat} className="record skill-row">
           <dt className="font-medium text-ink">{cat}</dt>
           <dd className="text-ink-2">{list}</dd>
         </div>
@@ -355,10 +353,10 @@ function Skills() {
 /* ------------------------------------------------------------------ */
 function Footer() {
   const iconLink =
-    "grid h-9 w-9 place-items-center rounded-full text-muted transition-colors hover:bg-paper-2 hover:text-accent";
+    "icon-control";
   return (
     <footer className="border-t border-line">
-      <div className="mx-auto flex max-w-6xl flex-col gap-4 px-5 py-8 text-[14px] text-muted sm:px-8 md:flex-row md:items-center md:justify-between">
+      <div className="container-width footer-row">
         <p>
           <a className="prose-link" href={`mailto:${profile.email}`}>{profile.email}</a><br />
           © {site.lastUpdatedISO.slice(0, 4)} {profile.name} · Last updated {new Date(site.lastUpdatedISO).toLocaleDateString("en-US", { month: "long", year: "numeric", timeZone: "UTC" })}
@@ -398,7 +396,7 @@ export default function App() {
       </a>
       <Header theme={theme} onToggleTheme={toggleTheme} />
 
-      <main id="main" className="mx-auto max-w-6xl px-5 sm:px-8">
+      <main id="main" className="container-width">
         <Profile />
         <ResearchThemes />
         <Section id="publications" icon={BookOpenText} title="Publications">

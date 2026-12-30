@@ -46,25 +46,25 @@ function CiteDialog({ pub, onClose }) {
       onClose={onClose}
       onClick={(e) => e.target === ref.current && ref.current.close()}
       aria-labelledby="cite-title"
-      className="m-auto w-[min(40rem,calc(100vw-2rem))] rounded-lg border border-line bg-card p-0 text-ink shadow-2xl backdrop:bg-black/40"
+      className="cite-dialog"
     >
-      <div className="p-5 sm:p-6">
+      <div className="dialog-body">
         <div className="flex items-start justify-between gap-4">
           <div>
-            <h2 id="cite-title" className="font-serif text-lg font-semibold">Cite this paper</h2>
-            <p className="mt-0.5 text-[13px] text-muted">{pub.title}</p>
+            <h2 id="cite-title" className="item-title">Cite this paper</h2>
+            <p className="mt-2 text-sm text-muted">{pub.title}</p>
           </div>
           <button
             type="button"
             onClick={() => ref.current.close()}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-full text-muted hover:bg-paper-2 hover:text-ink"
+            className="icon-control shrink-0"
             aria-label="Close"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        <div role="group" aria-label="Citation format" className="mt-4 inline-flex rounded-full border border-line p-1 text-[13px]">
+        <div role="group" aria-label="Citation format" className="segments mt-5">
           {[
             ["ieee", "IEEE"],
             ["bibtex", "BibTeX"],
@@ -77,7 +77,7 @@ function CiteDialog({ pub, onClose }) {
                 setFormat(k);
                 setStatus("idle");
               }}
-              className={`rounded-md px-2 min-h-9 sm:px-3 font-medium ${format === k ? "bg-accent text-paper" : "text-muted hover:text-ink"}`}
+              className="segment"
             >
               {label}
             </button>
@@ -86,7 +86,7 @@ function CiteDialog({ pub, onClose }) {
 
         <pre
           tabIndex={0}
-          className={`mt-4 [overflow-wrap:anywhere] max-h-72 overflow-auto rounded-md border border-line bg-paper-2 p-4 text-[13px] leading-6 whitespace-pre-wrap text-ink-2 ${
+          className={`citation-text ${
             format === "bibtex" ? "font-mono" : "font-sans"
           }`}
         >
@@ -94,13 +94,13 @@ function CiteDialog({ pub, onClose }) {
         </pre>
 
         <div className="mt-4 flex items-center justify-end gap-3">
-          <span aria-live="polite" className={`text-[13px] ${status === "error" ? "text-conf" : "text-muted"}`}>
+          <span aria-live="polite" className={`text-sm ${status === "error" ? "text-conf" : "text-muted"}`}>
             {status === "copied" ? "Copied to clipboard." : status === "error" ? "Copy failed — please select the text and copy it manually." : ""}
           </span>
           <button
             type="button"
             onClick={copy}
-            className="inline-flex items-center gap-1.5 rounded-full bg-accent px-4 py-1.5 text-[13px] font-medium text-paper hover:opacity-90"
+            className="control primary-control"
           >
             {status === "copied" ? <Check className="h-3.5 w-3.5" /> : <Copy className="h-3.5 w-3.5" />}
             Copy
@@ -112,7 +112,7 @@ function CiteDialog({ pub, onClose }) {
 }
 
 const actionCls =
-  "inline-flex items-center gap-1 rounded px-1.5 min-h-10 sm:min-h-8 text-[13px] font-medium text-link transition-colors hover:bg-accent-soft";
+  "control paper-action";
 
 export default function Publications({ items, me }) {
   const [filter, setFilter] = useState("all");
@@ -155,16 +155,14 @@ export default function Publications({ items, me }) {
     <div>
       <div className="no-print mb-5">
         <p className="sr-only" role="status">{counts[filter]} {counts[filter] === 1 ? "paper" : "papers"} shown</p>
-        <div role="group" aria-label="Filter publications" className="flex flex-wrap gap-1 text-[13px] sm:text-[14px]">
+        <div role="group" aria-label="Filter publications" className="segments filters">
           {FILTERS.map((f) => (
             <button
               key={f.key}
               type="button"
               onClick={() => setFilter(f.key)}
               aria-pressed={filter === f.key}
-              className={`rounded-md px-2 min-h-9 sm:px-3 font-medium transition-colors ${
-                filter === f.key ? "bg-accent text-paper" : "text-muted hover:text-ink"
-              }`}
+              className="segment"
             >
               {f.label} <span className="tabular-nums">({counts[f.key]})</span>
             </button>
@@ -175,15 +173,15 @@ export default function Publications({ items, me }) {
       <div className="space-y-9">
         {byYear.map(([year, pubs]) => (
           <div key={year}>
-            <h3 className="mb-4 flex items-center gap-4 font-serif text-lg font-semibold text-muted tabular-nums">
+            <h3 className="year">
               {year}
               <span className="h-px flex-1 bg-line" aria-hidden="true" />
             </h3>
-            <ol className="space-y-6">
+            <ol className="papers">
               {pubs.map((p) => (
-                <li key={p.id} id={`pub-${p.id}`} className="scroll-mt-24 grid gap-2 sm:grid-cols-[4rem_minmax(0,1fr)] sm:gap-5">
+                <li key={p.id} id={`pub-${p.id}`} className="paper">
                   <span
-                    className={`mt-1 block w-fit sm:w-full h-fit text-[12px] font-bold tracking-wider ${
+                    className={`venue-label ${
                       p.type === "journal" ? "text-journal" : "text-conf"
                     }`}
                     title={p.type === "journal" ? "Journal article" : "Conference paper"}
@@ -191,7 +189,7 @@ export default function Publications({ items, me }) {
                     {p.tag}
                   </span>
                   <div>
-                    <p className="font-serif text-[1.125rem] leading-snug font-semibold text-ink">
+                    <p className="item-title">
                       <a
                         href={p.url}
                         target="_blank"
@@ -201,16 +199,16 @@ export default function Publications({ items, me }) {
                         {p.title}
                       </a>
                     </p>
-                    <p className="mt-1.5 text-[15px] leading-6 text-ink-2">
+                    <p className="authors">
                       <Authors text={p.authors} me={me} />
                     </p>
-                    <p className="mt-0.5 text-[14.5px] leading-6 text-muted">
-                      <em className="font-serif text-[15.5px]">{p.venue}</em>
+                    <p className="venue">
+                      <em className="font-serif">{p.venue}</em>
                       {p.volume ? `, vol. ${p.volume}` : ""}
                       {p.number ? `, no. ${p.number}` : ""}
                       {p.pages ? `, pp. ${p.pages}` : ""}
                     </p>
-                    <div className="no-print mt-1.5 -ml-1.5 flex flex-wrap items-center gap-x-1">
+                    <div className="no-print paper-actions">
                       {p.doi ? (
                         <a aria-label={`DOI for ${p.title}`} href={`https://doi.org/${p.doi}`} target="_blank" rel="noopener noreferrer" className={actionCls}>
                           DOI
